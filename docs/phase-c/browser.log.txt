@@ -1,0 +1,8 @@
+normal { buildings: '34', occupancy: '831' }
+Homepage rendered
+List to event details
+Map search to route with start and end markers
+Organizer login and 62 active check-ins
+peak { buildings: '34', occupancy: '2595' }
+Peak reflected in heatmap and organizer overview
+normal { buildings: '34', occupancy: '831' }

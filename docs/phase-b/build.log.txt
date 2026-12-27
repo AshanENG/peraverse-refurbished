@@ -1,0 +1,17 @@
+
+> my-react-app@1.0.0 build
+> tsc -b && vite build
+
+src/pages/Dashboard/OrganizerDashBoard.tsx(1,8): error TS6133: 'React' is declared but its value is never read.
+src/pages/Dashboard/components/HeatmapWidget.tsx(2,10): error TS6133: 'MapPin' is declared but its value is never read.
+src/pages/Dashboard/components/OverviewWidget.tsx(3,10): error TS6133: 'TrendingUp' is declared but its value is never read.
+src/pages/Heatmap/CrowdManagement.tsx(2,1): error TS6192: All imports in import declaration are unused.
+src/pages/Heatmap/CrowdManagement.tsx(4,1): error TS6192: All imports in import declaration are unused.
+src/pages/Heatmap/CrowdManagement.tsx(16,1): error TS6133: 'GaugeChart' is declared but its value is never read.
+src/pages/Heatmap/CrowdManagement.tsx(172,10): error TS6133: 'buildingHistory' is declared but its value is never read.
+src/pages/Heatmap/CrowdManagement.tsx(173,10): error TS6133: 'alerts' is declared but its value is never read.
+src/pages/Heatmap/CrowdManagement.tsx(286,9): error TS6133: 'filteredData' is declared but its value is never read.
+src/pages/Heatmap/CrowdManagement.tsx(313,9): error TS6133: 'toggleAlerts' is declared but its value is never read.
+src/pages/Heatmap/CrowdManagement.tsx(343,9): error TS6133: 'selectedBuildingData' is declared but its value is never read.
+src/pages/signup/backend/authService.ts(86,5): error TS2322: Type '{ id: any; name: any; created_at: any; }[][]' is not assignable to type 'Interest[]'.
+  Type '{ id: any; name: any; created_at: any; }[]' is missing the following properties from type 'Interest': id, name, created_at
