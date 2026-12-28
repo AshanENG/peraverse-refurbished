@@ -52,7 +52,7 @@ const register = async (req, res) => {
 
     } catch (err) {
         console.error("Register Error:", err.message);
-        res.status(500).json({ message: "Internal server error", error: err.message });
+        res.status(500).json({ message: "Internal server error" });
     }
 };
 
@@ -88,16 +88,16 @@ const login = async (req, res) => {
 
         // Generate JWT
         const token = jwt.sign(
-            { id: user.organizer_id, username: user.email }, // use email as username
+            { id: user.organizer_id, kind: "organizer", session: user.session_id }, // use email as username
             process.env.JWT_SECRET,
             { expiresIn: '1h' }
         );
 
-        res.json({ message: "Login successful", token });
+        res.json({ message: "Login successful", admin: user.is_admin, token });
 
     } catch (err) {
         console.error("Login Error:", err.message);
-        res.status(500).json({ message: "Internal server error", error: err.message });
+        res.status(500).json({ message: "Internal server error" });
     }
 };
 
@@ -124,7 +124,7 @@ const approve = async (req, res) => {
 
     } catch (err) {
         console.error("Approve Error:", err.message);
-        res.status(500).json({ message: "Internal server error", error: err.message });
+        res.status(500).json({ message: "Internal server error" });
     }
 };
 

@@ -30,9 +30,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onLogin, goToRegister }) =
       });
 
       if (response.status === 200) {
-        // On successful login, store the JWT token in localStorage
-        localStorage.setItem("authToken", response.data.token);
-        localStorage.setItem("authUser", JSON.stringify({ email }));
+        // On successful login, store the JWT token in sessionStorage
+        sessionStorage.setItem("authToken", response.data.token);
+        sessionStorage.setItem("role", response.data.admin ? "Admin" : "Organizer");
 
         // Notify the parent component that login was successful
         onLogin();

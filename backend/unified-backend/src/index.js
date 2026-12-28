@@ -5,75 +5,31 @@ require('dotenv').config();
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Middleware - Configure CORS to allow frontend
-const corsOptions = {
-  origin: [
-    'http://localhost:5173',  // Vite default port
-    'http://localhost:3000',  // React default port  
-    'http://localhost:5174',  // Alternative Vite port
-    'http://127.0.0.1:5173',  // Alternative localhost
-    'http://127.0.0.1:3000',  // Alternative localhost
-  ],
-  credentials: true,
-  optionsSuccessStatus: 200
-};
-
-app.use(cors(corsOptions));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-
-// Import routes
-const authRoutes = require('./routes/authRoutes');
-const organizerRoutes = require('./routes/organizerRoutes');
-const eventRoutes = require('./routes/eventRoutes');
-const buildingRoutes = require('./routes/buildingRoutes');
-const analyticsRoutes = require('./routes/analyticsRoutes');
-const heatmapRoutes = require('./routes/heatmapRoutes');
-const exportRoutes = require('./routes/exportRoutes');
-const visitorsRoutes = require('./routes/visitorsRoutes');
-const entryExitRoutes = require('./routes/entryExitRoutes');
-const dailyCountsRoutes = require('./routes/dailyCountsRoutes');
-
-// Use routes
-app.use('/api/auth', authRoutes);
-app.use('/api/organizers', organizerRoutes);
-app.use('/api/events', eventRoutes);   //repeat
-app.use('/api/buildings', buildingRoutes);
-app.use('/api/analytics', analyticsRoutes);
-if (process.env.DEMO_MODE === 'true') app.use('/api', require('./routes/demoCrowd'));
-app.use('/api/heatmap', heatmapRoutes);
-app.use('/api/export', exportRoutes);
-app.use('/api/visitors', visitorsRoutes);
-app.use('/api/entry-exit', entryExitRoutes);
-app.use('/api/daily-counts', dailyCountsRoutes);
-
-// Root route
-app.get('/', (req, res) => {
-    res.json({
-        message: 'Unified Organizer Dashboard Backend API',
-        version: '1.0.0',
-        endpoints: {
-            auth: '/api/auth',
-            organizers: '/api/organizers',
-            events: '/api/events',
-            buildings: '/api/buildings',
-            analytics: '/api/analytics',
-            heatmap: '/api/heatmap',
-            export: '/api/export',
-            visitors: '/api/visitors',
-            entryExit: '/api/entry-exit',
-            dailyCounts: '/api/daily-counts'
-        }
-    });
+require('../../demoGuard');
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) throw Error('Set a fresh JWT_SECRET');
+app.use(cors({origin:['http://localhost:5173','http://127.0.0.1:5173']}));
+app.use(express.json({limit:'16kb'}));
+app.use((req,res,next)=>{
+  if(!['GET','HEAD'].includes(req.method) && !req.is('application/json'))
+    return res.status(415).json({error:'JSON required'});
+  res.set('Cache-Control','no-store');
+  next();
 });
-
+const session=require('./routes/session');
+const buildings=require('./controllers/buildingController');
+app.get('/api/buildings', buildings.getBuildings);
+app.get('/api/buildings/:id', buildings.getBuildingById);
+app.use('/api/analytics',require('./routes/analyticsRoutes'));
+app.use('/api',require('./routes/demoCrowd'));
+app.post('/api/auth/login',require('./controllers/authController').login);
+app.get('/api/auth/session',session(),(req,res)=>res.json(req.account));
+app.use('/api/export',session(),require('./routes/attendance'));
+app.get('/',(req,res)=>res.json({service:'Organizer',demo:true}));
 // Error handling middleware
 app.use((err, req, res, next) => {
-    console.error(err.stack);
-    res.status(500).json({ 
-        error: 'Something went wrong!',
-        message: process.env.NODE_ENV === 'production' ? 'Internal server error' : err.message
-    });
+    const bad = ['22007','22008','22P02','23514','23503','22001'].includes(err.code);
+    const code=err.code==='23505'?409:bad?400:err.status||500;
+    res.status(code).json({error:code===409?'Already exists.':code===400?'Invalid input.':'Request failed.'});
 });
 
 // 404 handler

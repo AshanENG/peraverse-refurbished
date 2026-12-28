@@ -1,0 +1,13 @@
+.pv-panel{padding:clamp(1rem,3vw,2rem);background:white;border-radius:1.25rem;color:#183154;box-shadow:0 5px 22px #1437660d;border:1px solid #dbe5f2;overflow-wrap:anywhere}
+.pv-panel h2{font-size:1.45rem;font-weight:700;margin-bottom:.4rem}
+.pv-panel p{color:#475569;margin:.4rem 0}
+.pv-panel article{border-top:1px solid #dbe5f2;padding:1rem 0}
+.pv-actions{display:flex;gap:.8rem;flex-wrap:wrap;align-items:end;margin:1rem 0}
+.pv-panel :is(input,textarea,select){display:block;border:1px solid #aabbd1;border-radius:.5rem;padding:.6rem;min-width:0;max-width:100%;background:white}
+.pv-panel label{max-width:100%;font-weight:500}
+.pv-panel button{background:#205acb;color:white;border-radius:.6rem;padding:.65rem 1rem;font-weight:600;cursor:pointer}
+.pv-panel button:hover{background:#183f94}
+.pv-panel button:disabled{opacity:.5;cursor:default}
+.pv-panel button.danger{background:#a0273d}
+.pv-panel a{color:#194fc4;text-decoration:underline}
+.pv-panel [role=status]{color:#1a549d;font-weight:600}

@@ -1,5 +1,7 @@
 const express = require("express"); // Express framework
 require("dotenv").config();  // Load environment variables from .env file
+require('../demoGuard');
+if(process.env.EVENT_API_BASE_URL && !/^http:\/\/(localhost|127\.0\.0\.1):[0-9]+$/.test(process.env.EVENT_API_BASE_URL)) throw Error('Use local organizer');
 const pool = require("./db");  // PostgreSQL connection pool
 // Start periodic event sync
 // require("./fetchAndSyncEvents");
@@ -83,18 +85,10 @@ app.get("/", async (req, res) => {
     }
 });
 
-// ------------------- USE ROUTES -------------------
-// Mount more specific /api/events/* routes before /api/events/:id
-app.use("/api", interestsRouter); // includes /events/recommended, /events/discover, etc.
-app.use("/api/events", eventListRoutes); // /api/events list
-app.use("/api", ratingsRoutes);
-app.use("/api", eventRoutes); // includes /events/:id and related
-app.use("/api/interests", userinterestsRouter);
-// Notifications API (create/list/fetch)
-app.use("/api", notificationsRoutes);
-app.use("/api", memoriesRoutes);
-
-
+// Public visitor service remains read-only. Do not mount legacy write paths.
+app.use((req,res,next)=>req.method==='GET'?next():res.sendStatus(405));
+app.use('/api/events',eventListRoutes);
+app.use('/api',eventRoutes);
 
 // ------------------- START SERVER -------------------
 app.use('/heatmap', require('./heatmap/heatmap'));

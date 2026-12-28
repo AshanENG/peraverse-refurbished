@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { organizerBase } from "../../../services";
 import React, { useState, useEffect } from "react";
 import axios from "axios";
@@ -169,6 +170,7 @@ const OverviewWidget: React.FC = () => {
 
   return (
     <div className="space-y-8">
+      <Link className="text-blue-700 underline" to={"/dashboard/export?buildingId="+building}>Attendance details and downloads · {building}</Link>
       {/* 🔽 Filters Row */}
       <div className="grid grid-cols-2 sm:flex sm:flex-wrap justify-end gap-3">
         {/* Zone Dropdown */}

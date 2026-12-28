@@ -45,7 +45,6 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onRegister, goToLogi
       password,
     };
 
-    console.log("Sending registration data:", userData); // Log the data being sent
 
     try {
       // Send registration request to backend

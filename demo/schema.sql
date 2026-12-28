@@ -197,3 +197,6 @@ JOIN (VALUES
  ('B17', time '14:30', 'Wire a sensor and explore its readings.', 'Technology')
 ) schedule(building_id, starts, details, category) USING(building_id)
 ORDER BY starts;
+
+ALTER TABLE organizer ADD COLUMN is_admin boolean NOT NULL DEFAULT false,
+  ADD COLUMN session_id uuid NOT NULL DEFAULT gen_random_uuid();

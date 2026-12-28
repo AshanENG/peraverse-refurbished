@@ -51,7 +51,7 @@ function OrganizerDashBoard({ onLogout }: OrganizerDashBoardProps) {
           }}
           userInfo={{
             name: "Organizer",
-            role: "Admin",
+            role: sessionStorage.getItem("role") || "Organizer",
           }}
           onLogout={onLogout}
         />

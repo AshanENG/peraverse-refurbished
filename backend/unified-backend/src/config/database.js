@@ -3,7 +3,7 @@ require('dotenv').config();
 
 const pool = new Pool({
   options: process.env.DEMO_MODE === 'true'
-    ? '-c search_path=pv_synthetic -c default_transaction_read_only=on'
+    ? '-c search_path=pv_synthetic'
     : undefined,
   user: process.env.DB_USER,
   host: process.env.DB_HOST,

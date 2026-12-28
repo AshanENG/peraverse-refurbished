@@ -21,8 +21,8 @@ async function run() {
       await db.query('DROP SCHEMA IF EXISTS pv_synthetic CASCADE; CREATE SCHEMA pv_synthetic');
       await db.query(sql('schema'));
       const hash = await load('bcrypt').hash('DemoOnly-227', 10);
-      await db.query(`INSERT INTO organizer(organizer_name,fname,lname,email,password_hash,status)
-        VALUES ('Exhibition Demo','Demo','Organizer','demo@example.invalid',$1,'approved')`, [hash]);
+      await db.query(`INSERT INTO organizer(organizer_name,fname,lname,email,password_hash,status,is_admin)
+        VALUES ('Exhibition Demo','Demo','Organizer','demo@example.invalid',$1,'approved',true)`, [hash]);
     }
     await db.query("SELECT set_config('demo.scenario',$1,true)", [action === 'peak' ? 'peak' : 'normal']);
     await db.query(sql('traffic'));

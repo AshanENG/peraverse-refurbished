@@ -5,14 +5,14 @@ import RegisterPage from "./RegisterPage";
 
 // Simplified dashboard router: shows login, register or organizer dashboard.
 const AppDash: React.FC = () => {
-  // initialize from localStorage to avoid a mount effect
-  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => !!localStorage.getItem("authUser"));
+  // initialize from sessionStorage to avoid a mount effect
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => !!sessionStorage.getItem("authToken"));
   const [showRegister, setShowRegister] = useState<boolean>(false);
 
   const handleLogin = () => setIsAuthenticated(true);
   const handleLogout = () => {
-    localStorage.removeItem("authUser");
-    localStorage.removeItem("authToken");
+    sessionStorage.removeItem("role");
+    sessionStorage.removeItem("authToken");
     setIsAuthenticated(false);
   };
 
