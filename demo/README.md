@@ -1,43 +1,47 @@
-# Phase C local demonstration
+# Private exhibition rehearsal
 
-Use only on a private workstation. The original organizer API issues JWTs using bcrypt login, but the UI uses a localStorage flag and many original reads are unauthenticated. Do not expose either service. Both application connections default to read-only transactions in demo mode. Administration, feedback writes and registration are outside this demo.
+See the [installation and troubleshooting guide](../docs/DEPLOYMENT-GUIDE.md) for dependencies, the database and ignored environment files. Use http://localhost:5173. The demonstration is local, UTC and synthetic. Never use personal data. The A–F baseline was read-only. The final branch enables authenticated writes in the isolated schema.
 
-## Start
+## Startup
 
-Use Node 24.22.3, npm 11.19.1 and a disposable PostgreSQL database as described in [Phase B](../docs/TEST-REPORT.md). From the repository root, run `npm ci --ignore-scripts --no-audit --no-fund` in each of the root and two backend directories if dependencies are missing. In each backend copy .env.example to .env on first setup only. Use identical local DB settings and a fresh database password, set a fresh JWT_SECRET for the organizer, and keep DEMO_MODE=true. The original .env files must never be used.
-
-With PostgreSQL listening on 127.0.0.1:55432 and an empty peraverse_demo database owned by pv_demo, run:
+After configuring PostgreSQL and both services, use the following commands from the root.
 
 ```sh
 node demo/run.cjs reset
 npm run build
+bash demo/start.sh
 ```
 
-Reset **replaces the pv_synthetic schema** in this dedicated database. The scoped schema in schema.sql was derived from backend/events/sql/Thisen_script.sql without the database commands. Do not run the upstream scripts. Building names and capacities follow the archive, with blank names labeled by ID. Events, exhibits, visits and the organizer identity are fictional.
-
-Start these processes separately from the repository root:
-
-```sh
-(cd backend/unified-backend && npm start)
-(cd backend/events && npm start)
-npm run dev -- --strictPort
-```
-
-Use http://localhost:5173 for the frontend origin. Keep the original two servers on 5000 and 3036. For different ports configure VITE_EVENTS_API_URL, VITE_UNIFIED_BACKEND_URL and the events service's EVENT_API_BASE_URL (organizer origin). Restart Vite after configuration changes.
+**Reset deletes and recreates pv_synthetic in peraverse_demo**, including all demo accounts and edits. The organizer fixture is **demo@example.invalid** with password **DemoOnly-227**. It is a public test fixture within this private repository. Never reuse it elsewhere. A reset invalidates old sessions. Use the same browser tab for an authenticated walkthrough. Visitor sign-up accepts fictional lowercase addresses ending in @example.invalid. No email is sent.
 
 ## Demonstrate
 
-1. From /events open Campus Robotics.
-2. In /map search for robotics, select Computer Engineering and choose Navigate. The starting point is simulated at the archive's fallback coordinates. This uses the original graph and routing algorithm.
-3. In /crowd-management choose Drawing Office 2. The simulator provides a noon snapshot on the local database day. Refresh the synthetic day after midnight. The event schedule uses the same date with event status relative to the current clock.
-4. In another tab open /dashboard/overview. Log in with the local-only fixture **demo@example.invalid** and **DemoOnly-227**. The default building is B13. Get Data refreshes after a scenario change.
-5. Run `node demo/run.cjs peak`, allow one polling cycle (10 seconds by default), then refresh the overview. Return with `node demo/run.cjs normal`. These commands regenerate only synthetic attendance tables, leaving the schedule and organizer intact.
+1. From Events open Campus Robotics. On the Map search robotics, choose Computer Engineering and select Navigate. The starting position is simulated. The original route ends at node 92.
+2. Select Drawing Office 2 in Crowd Management. Compare the current noon snapshot to its history and the experimental 12:15 estimate. Use /dashboard/overview to see check-ins and visits. The administrator can approve synthetic organizers. Approved readers cannot modify management records.
+3. In a separate terminal run one scenario. Wait a polling cycle on the crowd screen and use Get Data on the dashboard. Select Attendance details to review the same building ID and download CSV or PDF. Refresh the preview after changing traffic. The reports query live data at download time.
+4. Create a visitor at /auth, save Technology, open Recommended Events and mark interest. Rate an event. Submit a fictional text memory. Sign in as the organizer and approve it before checking the public board. Notifications remain inside this application.
+5. End with normal traffic or reset to remove all edits. After midnight reset to refresh the day and schedule.
 
-| Scenario | Campus occupancy | B13 active | B13 visits including exits |
-|---|---:|---:|---:|
-| Normal | 831 | 62 | 66 |
-| Peak | 2595 | 182 | 186 |
+| Command | Campus active | B13 active | B13 visits | Meaning |
+|---|---:|---:|---:|---|
+| node demo/run.cjs normal | 831 | 62 | 66 | Reference state |
+| node demo/run.cjs peak | 2,595 | 182 | 186 | Campus peak |
+| node demo/run.cjs crowded | 951 | 182 | 186 | B13 peak alone |
+| node demo/run.cjs arrivals | 841 | 72 | 76 | Ten arrive at 11:35 |
+| node demo/run.cjs departures | 831 | 62 | 76 | The same ten leave at 11:55 |
+| node demo/run.cjs participation | 831 | 62 | 66 | Twelve active entries linked to Design Studio |
 
-These numbers are synthetic. Scenarios are independent replays, not successive historical periods. Four early visitors return at B13. Their earlier stays lasted 25 minutes. No GPS, physical tracking, camera inference or historical participant data is needed. The simulator writes entry/exit records and derived aggregates transactionally. The original organizer queries calculate dashboard metrics. The events service uses its PostgreSQL cache instead of external QR requests. The organizer's read-only crowd and history routes serve controls and half-hour samples. Prediction and random fallback controls were removed from this local flow.
+These totals assume unedited seed capacities and schedule. Four visitors at B13 return after earlier 25-minute stays. Each scenario transaction regenerates logs, status, daily totals and attendance links. It leaves account interests and feedback intact. No device or personal tracking is used. The archived event badges follow actual wall time. Traffic and participation refer to the fictional noon snapshot.
 
-Run `node demo/check.cjs` for API and socket checks and `python scripts/phase-c.py` for Chromium interactions with Playwright. Run serially because both change scenarios and restore normal. Run against an isolated demo only.
+## Checks
+
+Run serially on the disposable demo. Integration and browser tests reset data. Do not run against retained edits. The browser uses Chromium at /usr/bin/chromium, Python 3.12 with Playwright 1.62.0, and pdftotext from Poppler. Media recording needs FFmpeg with libx264.
+
+```sh
+python scripts/integration.py
+node demo/check.cjs
+python scripts/phase-d.py
+python scripts/showcase.py
+```
+
+For a fresh recording, set CAPTURE=1 and OUT to a new empty destination path that does not yet exist, for example `OUT=/tmp/peraverse-review CAPTURE=1 python scripts/showcase.py`. Do not rerun prior phase capture scripts over their checked-in galleries. [Test results](../docs/TEST-REPORT.md)

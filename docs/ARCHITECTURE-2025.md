@@ -54,3 +54,60 @@ The [integration team](../README.md#origins-and-credit) worked with separately a
 - [Bookmark and notification system](https://github.com/cepdnaclk/e21-co227-ExpoEvent-Task1-C-Bookmark-and-Notification-System)
 - [RFID lifecycle](https://github.com/cepdnaclk/e21-co227-RFID-Hardware-and-Tag-Lifecycle), [registration](https://github.com/cepdnaclk/e21-co227-Registration-Portal), [CCTV counting](https://github.com/cepdnaclk/e21-co227-Smart-Crowd-Monitoring-System-Using-Yolo-And-Deepsort) and [QR tracking](https://github.com/cepdnaclk/e21-co227-QR-AI-Entry-Exit-Tracking-System)
 - [Mobile app](https://github.com/cepdnaclk/e21-co227-Crowd-Balance-Mobile-App) and [kiosk](https://github.com/cepdnaclk/e21-co227-PeraVerse-Kiosk-System) — references only unless the integrated web UI directly depends on them.
+
+## G–J private restoration · 28 December 2026
+
+The September proxy and November consolidated diagrams above are evidence from source. This third diagram describes the present executable application.
+
+```mermaid
+flowchart LR
+  Browser[React 19 and Vite preview 5173] -->|visitor lists, map, search, heatmap| Events[Events Express 3036]
+  Browser <-->|Socket.IO route updates| Events
+  Events -->|GET buildings| Admin[Unified Express 5000]
+  Browser -->|accounts, analytics, admin, reports| Admin
+  Events -->|read only| DB[(PostgreSQL 55432 pv_synthetic)]
+  Admin -->|selected writes and reads| DB
+  Replay[Scenario CLI] -->|synthetic day transaction| DB
+  Events --> SVG[Archived campus SVG and routing graph]
+```
+
+### Attendance flow
+
+```mermaid
+flowchart TD
+  Script[Fixture arrivals and departures] --> Log[entry_exit_log]
+  Log --> Cache[current_status]
+  Log --> Day[daily_visitor_counts]
+  Log --> Reports[CSV, PDF and JSON]
+  Log --> Series[Point-in-time occupancy samples]
+  Log --> Presence[Event attendance links]
+  Series --> EMA[Experimental EMA extrapolation]
+  Cache --> Map[Visitor heatmap and controls]
+  Day --> Overview[Organizer summary]
+  Log --> Overview
+  Series --> Map
+  EMA --> Map
+  EMA --> Analysis[Organizer crowd analysis]
+  Presence --> Detail[Event detail and management]
+```
+
+### Key relationships
+
+```mermaid
+erDiagram
+  BUILDINGS ||--|| CURRENT_STATUS : occupancy
+  BUILDINGS ||--o{ EXHIBITS : houses
+  BUILDINGS ||--o{ EVENTS : hosts
+  BUILDINGS ||--o{ ENTRY_EXIT_LOG : records
+  BUILDINGS ||--o{ DAILY_VISITOR_COUNTS : summarizes
+  EVENTS ||--o{ DEMO_PARTICIPATION : links
+  ENTRY_EXIT_LOG ||--o{ DEMO_PARTICIPATION : supports
+  EVENTS ||--o{ INTERESTED_EVENTS : bookmarks
+  EVENTS ||--o{ RATINGS : receives
+  VISITORS ||--o{ RATINGS : authors
+  VISITORS ||--o{ INTERESTED_EVENTS : saves
+```
+
+Account edges are logical, enforced by the authenticated API. Synthetic traffic uses separate pseudonymous IDs. There is no link between a registered visitor and a physical location. Organizer sessions and the bulletin board are independent tables. [Schema](../demo/schema.sql) is authoritative. The venue name is copied from a fixed building on event save. Capacity is the editable attribute. Existing graph and SVG IDs are preserved. An exhibit and a scheduled event can share a title but have independent lifetimes.
+
+The text board uses a bulletin table with approved, pending or rejected status. Memory votes use a composite key of bulletin and visitor. Notifications and memories share text storage. Voting and approval apply only to memories.

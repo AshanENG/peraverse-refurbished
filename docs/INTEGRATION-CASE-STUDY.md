@@ -39,3 +39,15 @@ The export widget retained port 5005 after the organizer host consolidated on 50
 Keep an agreed example for each shared record, name the owner of each write, and test one complete journey whenever an API or deployment address changes. Include the browser, the network protocols and the data result in that check. These are recommendations from the recovery work. The historical record does not establish that the teams ran this test suite or a shared CI pipeline in 2025.
 
 [Observed results](TEST-REPORT.md) · [Private demonstration](../showcase/phase-e/README.md)
+
+## Completion addendum · December 2026
+
+**Verified sources.** The integration group connected components from other teams. The [component register](ARCHITECTURE-2025.md) identifies the map, event discovery, heatmap, predictive analysis, organizer, notification, registration and hardware projects. The September and November snapshots have different service layouts. React and Vite, Node and Express, Socket.IO, PostgreSQL and Supabase clients coexist with separately developed tracking projects. The audit also identifies FastAPI camera-counting code outside the web baseline.
+
+**Recollection.** Ravindu Ashan contributed to frontend and backend integration. He recalls agreeing on interfaces with component teams, then dealing with API, ports and deployment issues late in integration. A cloud deployment is recalled. The provider and exact revision remain unverified.
+
+**Inference.** A proxy target of 5500 and a 5000 gateway default suggest that deployment needed an override. The discrepancy alone cannot establish an outage or which team configured it. Likewise, several SQL shapes establish different expectations, without identifying the production database count.
+
+**Restoration observation.** The visitor and organizer hosts both included event writes. Organizer report generators returned paths to files that were never produced. A dashboard login flag could not establish API authorization. These were observed during refurbishment. They are not claims about what exhibition visitors experienced.
+
+**Changes and lessons.** We retained the November hosts, used a single event writer and exercised visitor reads against its committed data. Streaming the report removed the path dependency entirely. A filter change from B13 to B20 is checked all the way to extracted PDF text. Separate tests compare visitor interest with actual simulated participation. These examples show why interface agreements should cover identifiers, units, timestamps, identity and ownership as well as endpoint names.

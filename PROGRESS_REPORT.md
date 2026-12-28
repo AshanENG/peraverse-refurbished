@@ -1,3 +1,5 @@
+> Historical A–F snapshot at 99ac1d2. For the superseding G–J outcomes see [Final handoff](FINAL_HANDOFF.md) and [Technical report](FINAL_TECHNICAL_REPORT.md).
+
 # PeraVerse refurbishment progress report
 
 **27 December 2026 UTC · Private review · Phase F paused for final review**

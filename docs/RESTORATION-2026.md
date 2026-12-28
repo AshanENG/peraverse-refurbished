@@ -41,3 +41,9 @@ Gate D reached at 05:24 UTC after approximately 11 minutes. Production build and
 ## Phase F — private review drafts, December 27
 
 04:46–04:49 UTC. Prepared README, historical architecture notes, engineering case study and private portfolio drafts. Used the short silent browser recording for the media deliverable. No external distribution. Final approval pending for factual wording, personal attribution, screenshots and recording. Permission to publish remains separate.
+
+## 28 December · Owner-approved G–J extension
+
+Continued from private backup 99ac1d2 on restore/final-completion. The separate snapshot and its evidence remain intact. [Change history](../CHANGELOG.md) records individual implementation decisions. The previous read-only application restriction now applies to the visitor events service. The unified API is the authenticated writer. Its legacy direct administration, approval, upload and raw visit routes are disconnected. The private fixture administrator approves read-only organizers. Visitor sessions are independent.
+
+The original attendance file stubs remain historical code outside the active router. Filtered reports are streamed from visit logs. Local boards store text, apply memory moderation and never send mail. Capacity edits keep original map keys fixed. The CLI supports arrivals, departures, isolated crowding and event participation. [Provenance](PROVENANCE.md) explains the restored EMA method. [Test record](TEST-REPORT.md) separates old failures from new results.

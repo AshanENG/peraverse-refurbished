@@ -4,36 +4,38 @@ University of Peradeniya · CO227 E21 · EngEx 2025 · **Private restoration for
 
 A visitor searches for a robotics exhibit and follows a route to Computer Engineering. An organizer checks occupancy at Drawing Office 2. The two views depend on work from several component teams. This project shows how the integration team connected those systems and how the web experience was recovered locally in 2026.
 
-[Watch the walkthrough](showcase/phase-e/walkthrough.mp4) · [Browse screenshots](showcase/phase-e/README.md) · [Read the engineering case study](docs/INTEGRATION-CASE-STUDY.md)
+[Final handoff](FINAL_HANDOFF.md) · [Walkthrough](showcase/final/walkthrough.mp4) · [Gallery and clips](docs/SHOWCASE-ASSET-INDEX.md) · [Engineering case study](docs/INTEGRATION-CASE-STUDY.md)
 
-![Original campus map rendering a simulated route to Computer Engineering](showcase/phase-e/map-route.png)
+![Active route through the original campus graph](showcase/final/route.png)
 
-The map uses the original campus graph and a simulated starting point. All visitor records, events and occupancy numbers in the local demonstration are fictional.
+![Organizer overview with synthetic activity](showcase/final/overview.png)
 
-## What works
+## What runs
 
-The original React interface runs with the two Express services found in the November archive. The [formal test report](docs/TEST-REPORT.md) covers navigation, routing, events, crowd updates, organizer authentication and responsive layout. **Attendance CSV and PDF downloads fail** because the archived generators provide filenames without creating reports. Hardware and public hosting are outside the demonstration.
+The React 19, TypeScript and Vite 7 frontend retains the EngEx branding, campus artwork, Leaflet routing UI, event cards and organizer dashboard. Two Express 5 applications preserve the November consolidation. Events on 3036 serves the schedule, SVG, search, Socket.IO and heatmap. The unified server on 5000 handles organizer and visitor accounts, management, feedback, community boards, analytics and streamed CSV/PDF using PDFKit and csv-writer. PostgreSQL on 55432 provides one disposable schema. See the [three editable architecture diagrams](docs/ARCHITECTURE-2025.md) and [API contracts](docs/API-CONTRACTS.md).
+
+The restoration replaces expired external services, participant data and hardware with local accounts and synthetic entry/exit replays. The experimental EMA is an arithmetic demonstration. Its accuracy is unknown. This workspace does not establish the exact exhibition deployment.
 
 ## Run privately
 
-Use Node 24, npm 11 and a dedicated local PostgreSQL instance. Follow [setup and demo credentials](demo/README.md) first. The following commands assume dependencies, two ignored backend configuration files and an empty peraverse_demo database have been prepared. Reset replaces the pv_synthetic schema.
+Use Node 24.22.3, npm 11.19.1, Bash, curl and a dedicated loopback PostgreSQL instance. First follow the [database and configuration guide](docs/DEPLOYMENT-GUIDE.md). Set both ignored backend .env files from their examples with fresh local values.
 
 ```sh
+npm ci --ignore-scripts --no-fund --no-audit
+(cd backend/events && npm ci --ignore-scripts --no-fund --no-audit)
+(cd backend/unified-backend && npm ci --ignore-scripts --no-fund --no-audit)
 node demo/run.cjs reset
 npm run build
+bash demo/start.sh
 ```
 
-Start each server in a separate terminal at the repository root.
+Reset replaces the pv_synthetic schema. Skip it on a warm restart. Open http://localhost:5173 and /dashboard/overview. Use the [local fixture and scenario guide](demo/README.md). Open Crowd Management and select Drawing Office 2. From a second terminal run `node demo/run.cjs peak`, wait for the next poll and refresh the dashboard. Expect 182 active and 186 visits. Return to 62 active with `node demo/run.cjs normal`. Other scenarios are crowded, arrivals, departures and participation.
 
-```sh
-(cd backend/unified-backend && npm start)
-(cd backend/events && npm start)
-node_modules/.bin/vite preview --host 127.0.0.1 --port 5173 --strictPort
-```
+## Verification and limits
 
-Open http://localhost:5173. Select Drawing Office 2 in Crowd Management. Open /dashboard/overview in another tab and sign in with the local fixture. Run `node demo/run.cjs peak`, allow a polling cycle and choose Get Data in the overview. Expect 182 active visits in both views. Run `node demo/run.cjs normal` to restore 62. See [reproduction commands and limitations](docs/phase-e/README.md).
+The [test record](docs/TEST-REPORT.md) includes 14 passing integration groups, a socket route to node 92 and six responsive regression routes. Attendance downloads now pass for all six scenarios. The [Phase E evidence](showcase/phase-e/README.md) preserves the earlier state. Browser automation resets synthetic data. Run only on a disposable instance.
 
-Keep all services on loopback. Several legacy API reads are unauthenticated. The demo login, localStorage state and read-only transaction defaults are unsuitable for a public deployment.
+No building creation, live devices, outbound messages, image generation, public hosting or production security certification. Legacy read endpoints expose synthetic aggregates locally. [Known limitations](docs/KNOWN-LIMITATIONS.md) · [Technical report](FINAL_TECHNICAL_REPORT.md)
 
 ## Origins and credit
 
