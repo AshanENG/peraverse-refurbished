@@ -327,3 +327,12 @@ Confirm the separate private repository strategy and a repository owner/name. Th
 No repository has been created or modified by this plan. No original environment has been run, and the original production deployment has not yet been recovered. The estimated schedule and prioritized screen list are planning decisions subject to the results of Phase A.
 
 **Guiding principle:** Restore what we built. Demonstrate what we achieved. Explain what we learned.
+
+## Approved extension · 28 December 2026
+
+The owner expanded the private scope after A–F. Preserve 99ac1d2 and prior media.
+G repairs original web contracts, starting with attendance exports and access control.
+Use the November hosts and one isolated schema. Check prediction provenance before
+showing any forecast. H verifies API, browser, scenarios and regressions. I fixes
+observed defects, reviews safety and rehearses startup. J records final screens and
+workflows, inventories evidence and freezes a private handoff. Stop before publication.
