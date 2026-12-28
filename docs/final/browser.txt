@@ -1,0 +1,54 @@
+Chromium 156.0.8078.79
+reset { buildings: '34', occupancy: '831' }
+UI home
+UI information
+UI events
+UI details
+UI map
+UI search
+UI route
+UI normal
+peak { buildings: '34', occupancy: '2595' }
+UI peak
+UI peak-summary
+normal { buildings: '34', occupancy: '831' }
+UI visitor-login
+UI registration
+UI profile
+UI recommended
+UI feedback
+UI memory-submission
+UI organizer-login
+UI organizer-registration
+UI overview
+UI filtered
+UI report
+UI download
+UI empty
+UI event-management
+UI building-management
+UI prediction
+UI organizers
+UI reviews
+UI admin-notifications
+UI admin-memories
+UI notifications
+UI memories
+UI 1366-dashboard-events
+UI 768-dashboard-export
+UI 390-auth
+UI 390-events
+UI 390-dashboard-buildings
+UI 390-dashboard-overview
+UI reader
+CLIP 01-home
+CLIP 02-discovery
+CLIP 03-navigation
+CLIP 04-crowd
+CLIP 05-visitor
+CLIP 06-dashboard
+CLIP 07-analytics
+CLIP 08-exports
+CLIP 09-management
+CLIP 10-approval
+PASS browser journey

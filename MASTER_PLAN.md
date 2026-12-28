@@ -336,3 +336,7 @@ Use the November hosts and one isolated schema. Check prediction provenance befo
 showing any forecast. H verifies API, browser, scenarios and regressions. I fixes
 observed defects, reviews safety and rehearses startup. J records final screens and
 workflows, inventories evidence and freezes a private handoff. Stop before publication.
+
+## Closeout · 28 December 2026
+
+The approved extension has reached the private handoff. The A–F tracker above is historical. The local application follows the preferred two-host restoration path. [Final results](FINAL_TECHNICAL_REPORT.md), [verification](docs/TEST-REPORT.md) and [assets](docs/SHOWCASE-ASSET-INDEX.md) supersede the pre-execution checklist. Freeze development after the handoff. External use requires separate permission.

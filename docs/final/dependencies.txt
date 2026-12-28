@@ -1,0 +1,12 @@
+peraverse-refurbished npm ci --ignore-scripts --no-fund --no-audit --prefer-offline --fetch-retries=1
+added 303 packages in 54s
+npm audit --omit=dev {'info': 0, 'low': 0, 'moderate': 0, 'high': 0, 'critical': 0, 'total': 0}
+events npm ci --ignore-scripts --no-fund --no-audit --prefer-offline --fetch-retries=1
+added 312 packages in 35s
+npm audit --omit=dev {'info': 0, 'low': 0, 'moderate': 0, 'high': 0, 'critical': 0, 'total': 0}
+unified-backend npm ci --ignore-scripts --no-fund --no-audit --prefer-offline --fetch-retries=1
+npm warn deprecated glob@10.5.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+npm warn deprecated glob@13.0.7: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+
+added 483 packages in 49s
+npm audit --omit=dev {'info': 0, 'low': 0, 'moderate': 0, 'high': 0, 'critical': 0, 'total': 0}

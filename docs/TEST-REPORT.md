@@ -1,3 +1,69 @@
+# Final private technical verification · 28 December 2026
+
+Application and scripts at 536197c. The results below supersede old startup and export findings only for this branch. The original reports remain below.
+
+**Method.** Isolated loopback PostgreSQL, both API hosts, UTC, synthetic Day 1. The test runner used the production Vite preview in Chromium 156.0.8078.79 on Linux. All browser network routes except localhost and 127.0.0.1 were blocked. Run the commands in [demo instructions](../demo/README.md) in order. Do not run in parallel because the suites reset the day. Each numbered group contains several assertions. The count is by group, not by assertion.
+
+| ID and component | Preconditions and procedure | Expected | Actual | Result and evidence |
+|---|---|---|---|---|
+| H01 organizer identity | Reset, try invalid and valid login, anonymous reads, old approval route and removal of admin | Deny invalid actions, issue token | 401, valid token, protected routes and protected seed | PASS [API](final/integration.txt) |
+| H02 permissions | Register pending reader, approve, request report, try administration, revoke and remove | Status governs active sessions | Pending 403, read allowed, writes 403, revoked session 401 | PASS [API](final/integration.txt) |
+| H03 schedule | Admin creates, moves and deletes event, sends invalid times and duplicate-host write | Only 5000 accepts valid edits, 3036 reflects commits | B13 to B20, map search matched, deleted detail 404, wrong host 405 | PASS [API](final/integration.txt) |
+| H04 buildings | At normal B13 set capacity 2, 210 then 200 | Reject below occupancy and reflect accepted edits | Protected update denied, both hosts and crowd returned 210 then 200 | PASS [API](final/integration.txt) |
+| H05 visitor | Register fictional account twice, try cross-role calls, update preferences and repeat interest change | Duplicate denied, roles isolated, count idempotent | 409, 401, Design persisted, counts 1 / 1 / 0 | PASS [API](final/integration.txt) |
+| H06 feedback and boards | Update same rating, post and remove notices, submit memory, check approval, repeat and change vote, reject | One updated review, only approved content visible, one vote per account | Rating 5, denied visitor admin call, score 1 / 1 / −1, rejected post hidden | PASS [API](final/integration.txt) |
+| H07 exports | Request both formats for empty day, B99 and invalid format | 204 or 400, no invalid files | Both empty downloads 204, invalid filters and format 400 | PASS [API](final/integration.txt) |
+| H08 normal | Run normal and compare as described below | Campus 831, B13 active 62, visits 66 | 831 / 62 / 66 | PASS [API](final/integration.txt) |
+| H09 peak | Replay campus peak | 2595 / 182 / 186 | 2595 / 182 / 186 | PASS [API](final/integration.txt) |
+| H10 concentrated | Replay crowded building | 951 / 182 / 186 | 951 / 182 / 186 | PASS [API](final/integration.txt) |
+| H11 arrivals | Add ten open sessions | 841 / 72 / 76 | 841 / 72 / 76 | PASS [API](final/integration.txt) |
+| H12 departures | Close the same wave | 831 / 62 / 76 | 831 / 62 / 76 | PASS [API](final/integration.txt) |
+| H13 participation | Link open entries to Design Studio | 12 participants, 831 / 62 / 66 | 12 on both hosts with unchanged totals | PASS [API](final/integration.txt) |
+| H14 reset | Reset with issued tokens | Four seed events and invalid old sessions | Both sessions returned 401, four events | PASS [API](final/integration.txt) |
+| H15 map and socket | Run demo/check.cjs on reset data | B20 → b20 → 92 and consistent occupancy | 18 coordinates, all 34 buildings matched through normal, peak and normal | PASS [Socket](final/integration.txt) |
+| H16 regression | Run phase-d.py at widths 1440, 768 and 390, inject event and overview 503, retry and use mobile navigation | No horizontal page overflow, usable recovery and drawer | All six routes passed, search reset, Back, retry and drawer worked | PASS [Browser](final/responsive.txt) |
+| I01 dependency rehearsal | Reinstall three locked trees with lifecycle scripts disabled, run npm audit --omit=dev | Successful installs, production advisories reviewed | 303, 312 and 483 packages, zero reported production vulnerabilities in each tree | PASS [Dependencies](final/dependencies.txt) |
+| I02 build and startup | Run npm run build and bash demo/start.sh with database running | Build and reachable stack | TypeScript and Vite completed, mixed import and chunk-size warnings, API checks reached both hosts | PASS [Build](final/build.txt) |
+
+**Scenario procedure for H08–H13.** Each replay compares campus active totals with the JSON report, B13 overview and history with the expected numbers, CSV fields and MIME type, and PDF text extracted with pdftotext. The B13 PDF must exclude B20. For each of 34 buildings, 37 observations were checked against the latest occupancy and an independently expressed EMA recurrence. This verifies implementation arithmetic only. No real observations were used for validation.
+
+**Earlier attempts.** An unavailable Python requests package stopped the first harness before execution. The runner now uses urllib. Two browser assertions selected a hidden option or could not locate a nested access label. The revised assertions check the selected value and the named select. The original B–E failure history follows. It is not included in the final run counts.
+
+### Browser acceptance groups
+
+All rows below ran on the same production preview after resetting the fixture. Procedures are in [showcase.py](../scripts/showcase.py). Evidence is the [browser log](final/browser.txt), [asset index](SHOWCASE-ASSET-INDEX.md) and downloaded report samples.
+
+| ID and component | Procedure | Expected | Actual | Result |
+|---|---|---|---|---|
+| H17 visitor journey | Play homepage video, follow information and event navigation, search robotics, open details, search map and navigate | Original branding, correct title, rendered route | Campus Robotics and three route elements visible | PASS |
+| H18 live update | Select Drawing Office 2, wait for estimate, switch scenario and return to normal | Occupancy and campus total update without a page reload | 62 and 831 became 182 and 2595, normal replay restored | PASS |
+| H19 account | Register guest, save Technology, open recommendations, mark interest, rate, submit memory, vote and sign out | Interest and review saved, note queued, score updates | Matching event, one interested, saved feedback, review message and score 1 | PASS |
+| H20 analytics and downloads | Register reader, sign in as admin, refresh B13, select zone C / B20, drill down, download both formats, select Day 2 | Correct building and files, empty downloads disabled | B20 had 32 visits, 28 active, 4 departures in [CSV](final/attendance-B20.csv) and [PDF](final/attendance-B20.pdf). Day 2 showed no visits | PASS |
+| H21 management | Create, rename and delete tour, edit B1 capacity to 90 then 85, filter crowd analysis, approve reader | Changes visible, no error response | Event lifecycle and both capacity writes passed, B13 analysis displayed, reader approved | PASS |
+| H22 community | Read organizer feedback, approve guest memory, post and delete temporary notices and memories, filter public notices | Approved memory and seeded notice visible | Feedback and moderation visible, temporary records deleted, public board showed approved memory | PASS |
+| H23 viewport and reader | Check 1920×1080, 1366×768, 768×1024 and 390×844, log out and sign in as reader | No page-width overflow at captured views, no organizer management or creation button for reader | All screenshot width assertions passed, reader viewed schedule without management controls | PASS |
+
+**Final functional count** 23 H groups and two I groups passed. This count includes the browser groups once, excludes historical failures and keeps media validation separate.
+
+### Media validation
+
+| ID | Procedure | Expected | Actual | Result |
+|---|---|---|---|---|
+| J1 | Verify PNG structure and dimensions after capture | Desktop and responsive images | 33 desktop, six other sizes | PASS [Index](SHOWCASE-ASSET-INDEX.md) |
+| J2 | Probe streams and decode every MP4 with FFmpeg | Silent 1080p clips and joined sequence | 10 individual clips and 79.96-second combined walkthrough | PASS [Media](final/video-validation.txt) |
+
+### Coverage boundaries
+
+| ID | Preconditions and procedure | Expected | Actual and evidence | Status |
+|---|---|---|---|---|
+| L1 portability | Repeat from an empty second host | Fresh install and startup | Same workspace reinstall passed. PostgreSQL and environment already existed | PARTIAL |
+| L2 forecasting accuracy | Compare to an independent real series | Measured prediction error | Synthetic arithmetic only. No real data collected | NOT TESTED |
+| L3 production safety | Independent security, load and resilience testing | Production sign-off | Outside private demo, see [limitations](KNOWN-LIMITATIONS.md) | NOT TESTED |
+| L4 devices and browsers | Run physical devices and multiple browser engines | Verified device inputs and browser parity | Chromium emulation only. No external hardware | NOT TESTED |
+| L5 secondary interactions | Exhaust bookmarks, expired-session UX, arbitrary graph nodes and every invalid field | Full edge coverage | Representative paths only. Bookmark persistence after reset and token expiry UI unverified | PARTIAL |
+
+---
+
 # Phase B — isolated startup
 
 2026-12-25 UTC. Local development evidence only. No historical deployment inferred. See [provenance](PROVENANCE.md). No source SQL executed. Empty database failures establish dependencies, not defects in historical production.

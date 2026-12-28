@@ -1,0 +1,12 @@
+01-home.mp4 196 8.166667
+02-discovery.mp4 134 5.583333
+03-navigation.mp4 241 10.041667
+04-crowd.mp4 343 14.291667
+05-visitor.mp4 217 9.041667
+06-dashboard.mp4 124 5.166667
+07-analytics.mp4 158 6.583333
+08-exports.mp4 108 4.500000
+09-management.mp4 320 13.333333
+10-approval.mp4 78 3.250000
+walkthrough.mp4 1919 79.958333
+Columns are filename, frame count and duration in seconds. ffprobe found one 1920x1080 H.264 stream at 24 fps and no audio in each file. Complete FFmpeg decoding with -xerror passed for all 11 files. All 39 PNGs passed Pillow verify and dimension checks.

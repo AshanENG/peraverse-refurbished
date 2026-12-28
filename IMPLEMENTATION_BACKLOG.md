@@ -34,3 +34,19 @@ Gate A pending explicit confirmation of baseline and private repository owner/na
 - G7 replay attendance scenarios through shared storage.
 - H verify permissions, contracts, exports and browser flows. I review layout, safety and reproducibility.
 - J record separate, indexed media, document actual outcomes and package privately.
+
+## Disposition
+
+| Work | Outcome |
+|---|---|
+| G1 | Complete for attendance. Other placeholder report types excluded. |
+| G2 | Approval, revocation, protected reader access and building drilldown verified. |
+| G3 | Schedule CRUD, visitor reads, search and participation verified. |
+| G4 | Fixed identities and editable capacity. Original creation and deletion disabled. |
+| G5 | Local account, recommendations, feedback, text sharing, moderation, votes and notice filters. External and image workflows excluded. |
+| G6 | Component EMA calculation recovered and tested with synthetic samples. Field accuracy unknown. |
+| G7 | Six deterministic scenarios and reset verified. |
+| H and I | [Test groups and remaining qualifications](docs/TEST-REPORT.md). |
+| J | [Private asset inventory](docs/SHOWCASE-ASSET-INDEX.md) and [handoff](FINAL_HANDOFF.md). |
+
+No new work queued. Revisit only with explicit scope approval.
