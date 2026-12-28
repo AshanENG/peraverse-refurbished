@@ -74,7 +74,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
               <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Navigation</h3>
             </div>
             <ul className="space-y-2">
-              {navigationItems.map((item) => {
+              {navigationItems.filter(item=>item.id!=="organizers"||sessionStorage.getItem("role")==="Admin").map((item) => {
                 const Icon = item.icon;
                 return (
                   <li key={item.id}>

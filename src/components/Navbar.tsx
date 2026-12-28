@@ -20,21 +20,8 @@ const Navbar: React.FC = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Check authentication status
-    const authStatus = localStorage.getItem('isAuthenticated') === 'true';
-    setIsAuthenticated(authStatus);
-
-    if (authStatus) {
-      const userStr = localStorage.getItem('authUser');
-      if (userStr) {
-        try {
-          const user = JSON.parse(userStr);
-          setUserName(user.first_name || user.email || 'User');
-        } catch (e) {
-          console.error('Error parsing user data:', e);
-        }
-      }
-    }
+    setIsAuthenticated(!!sessionStorage.getItem('visitorToken'))
+    setUserName(sessionStorage.getItem('visitorName')?.slice(0,12)||'Visitor')
   }, [location]);
 
   const navItems: NavItem[] = [

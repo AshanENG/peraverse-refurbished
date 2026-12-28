@@ -1,3 +1,4 @@
+import {api} from '../../demo'
 import React, { useState, useEffect, useCallback } from "react";
 import SvgHeatmap from "./SvgHeatmap.jsx";
 import EnhancedSearchBar from "./HeatMapAnalysis/EnhancedSearchBar";
@@ -49,11 +50,14 @@ const CrowdManagement: React.FC = () => {
     return () => clearInterval(timer);
   }, [fetchData, pollSeconds]);
 
+  const [prediction,setPrediction]=useState<number|null>(null)
   const selected = crowdData.find(row => row.buildingId === selectedBuilding);
   useEffect(() => {
     let active = true;
     setBuildingHistory([]);
+    setPrediction(null)
     if (selected) {
+      api('estimates').then(rows=>{if(active)setPrediction(rows.find((r:{building_id:string})=>r.building_id===selected.buildingId)?.estimate??null)}).catch(()=>{})
       fetchBuildingHistoryByName(selected.buildingName)
         .then(rows => { if (active) setBuildingHistory(rows); })
         .catch(() => { if (active) setBuildingHistory([]); });
@@ -93,6 +97,7 @@ const CrowdManagement: React.FC = () => {
         <div className="text-sm text-gray-700 mb-4 bg-white px-4 py-3 rounded-lg border-l-4 border-emerald-500">
           <strong>Simulated snapshot · </strong>{crowdData[0]?.timestamp}
           {selected && <p>{selected.buildingName} · {selected.currentCount} of {selected.capacity} places occupied</p>}
+          {selected && prediction!==null && <p className="text-indigo-800">Experimental 12:15 estimate · {prediction} visitors · EMA on simulated history, accuracy unknown</p>}
           {selected && <p>{buildingHistory.map(row => row.timestamp + " (" + row.current_count + ")").join(" · ") || "History unavailable"}</p>}
         </div>
         {/* Controls */}

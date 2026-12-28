@@ -12,7 +12,6 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onRegister, goToLogi
   const [fname, setFname] = useState(""); // First name state
   const [lname, setLname] = useState(""); // Last name state
   const [email, setEmail] = useState(""); // Email state
-  const [contactNo, setContactNo] = useState(""); // Contact number state
   const [password, setPassword] = useState(""); // Password state
   const [errorMessage, setErrorMessage] = useState(""); // Error message state
   const [loading, setLoading] = useState(false); // Loading state for form submission
@@ -24,8 +23,8 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onRegister, goToLogi
     setLoading(true); // Set loading state
 
     // Validate the form fields
-    if (!fname || !lname || !email || !contactNo || !password) {
-      setErrorMessage("Fname, Lname, Email, Contact No, and Password are required.");
+    if (!fname || !lname || !email || !password) {
+      setErrorMessage("Fname, Lname, Email, and Password are required.");
       setLoading(false);
       return;
     }
@@ -41,7 +40,6 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onRegister, goToLogi
       fname,
       lname,
       email,
-      contact_no: contactNo,
       password,
     };
 
@@ -120,18 +118,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({ onRegister, goToLogi
             />
           </div>
 
-          <div className="form-group">
-            <label className="form-label">Contact Number</label>
-            <input
-              type="text"
-              value={contactNo}
-              onChange={(e) => setContactNo(e.target.value)}
-              className="form-input"
-              placeholder="Enter your contact number"
-              required
-            />
-          </div>
-
+<p>Use an invented name, @example.invalid email and a disposable password of 8–64 characters. Administrator approval required.</p>
           <div className="form-group">
             <label className="form-label">Password</label>
             <input

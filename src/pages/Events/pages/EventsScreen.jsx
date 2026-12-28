@@ -1,10 +1,11 @@
-import { eventsBase, readOnly } from "../../../services";
+import { eventsBase } from "../../../services";
+import {api} from "../../../demo"
 import React, { useState, useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import InterestsDialog from "../components/InterestsDialog.jsx";
 
 const EventsScreen = () => {
+  const readOnly=!sessionStorage.getItem("visitorToken")
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -17,7 +18,6 @@ const EventsScreen = () => {
   });
   const [isMyEventsOpen, setIsMyEventsOpen] = useState(false);
   const [showSavePopup, setShowSavePopup] = useState(false);
-  const [isEditInterestsOpen, setIsEditInterestsOpen] = useState(false);
 
   const navigate = useNavigate();
   const API_BASE_URL = eventsBase;
@@ -62,14 +62,6 @@ const EventsScreen = () => {
   }, [events, searchQuery]);
 
   useEffect(() => {
-    const seen = localStorage.getItem("seenEditInterestsPrompt");
-    if (!readOnly && !seen) {
-      setIsEditInterestsOpen(true);
-      localStorage.setItem("seenEditInterestsPrompt", "1");
-    }
-  }, []);
-
-  useEffect(() => {
     fetchEvents();
   }, []);
 
@@ -85,25 +77,9 @@ const EventsScreen = () => {
       const data = await response.json();
       setEvents(data || []);
 
-      // Load interested status
-      if (Array.isArray(data) && data.length) {
-        const pairs = await Promise.all(
-            data.map(async (e) => {
-              try {
-                const r = await fetch(`${API_BASE_URL}/api/interested/status/${e.event_id}`, {
-                  credentials: "include",
-                });
-                if (!r.ok) return [e.event_id, false];
-                const j = await r.json();
-                return [e.event_id, Boolean(j?.interested)];
-              } catch {
-                return [e.event_id, false];
-              }
-            })
-        );
-        setInterestedMap(Object.fromEntries(pairs));
-      } else {
-        setInterestedMap({});
+      if(!readOnly){
+        const ids=await api('account/interests','GET',undefined,true)
+        setInterestedMap(Object.fromEntries(ids.map(id=>[id,true])))
       }
     } catch (err) {
       console.error("Error fetching events:", err);
@@ -114,62 +90,14 @@ const EventsScreen = () => {
   };
 
   const toggleInterested = async (event) => {
-    const id = event.event_id;
-    const prev = !!interestedMap[id];
-    const next = !prev;
-
-    setInterestedMap((m) => ({ ...m, [id]: next }));
-    setEvents((list) =>
-        list.map((e) =>
-            e.event_id === id
-                ? {
-                  ...e,
-                  interested_count: Math.max(
-                      Number(e.interested_count || 0) + (next ? 1 : -1),
-                      0
-                  ),
-                }
-                : e
-        )
-    );
-
-    // mark event is interested or not on database
-    try {
-      const method = next ? "POST" : "DELETE";
-      const r = await fetch(`${API_BASE_URL}/api/interested`, {
-        method,
-        headers: { "Content-Type": "application/json" },
-        credentials: "include",
-        body: JSON.stringify({ event_id: id }),
-      });
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const j = await r.json().catch(() => null);
-      if (j?.interested_count != null) {
-        setEvents((list) =>
-            list.map((e) =>
-                e.event_id === id ? { ...e, interested_count: j.interested_count } : e
-            )
-        );
-      }
-    } catch (e) {
-      console.error("Failed to toggle interested:", e);
-      setInterestedMap((m) => ({ ...m, [id]: prev }));
-      setEvents((list) =>
-          list.map((e) =>
-              e.event_id === id
-                  ? {
-                    ...e,
-                    interested_count: Math.max(
-                        Number(e.interested_count || 0) + (prev ? 1 : -1),
-                        0
-                    ),
-                  }
-                  : e
-          )
-      );
-      alert("Sorry, something went wrong. Please try again.");
-    }
-  };
+    const id=event.event_id
+    const interested=!interestedMap[id]
+    try{
+      const result=await api('account/interests/'+id,'PUT',{interested},true)
+      setInterestedMap(m=>({...m,[id]:interested}))
+      setEvents(list=>list.map(item=>item.event_id===id?{...item,...result}:item))
+    }catch(e){setError(e.message)}
+  }
 
   const handleSave = (event) => {
     if (!myEvents.find((e) => e.event_id === event.event_id)) {
@@ -239,7 +167,7 @@ const EventsScreen = () => {
                 Recommended Events
               </button>
               {!readOnly && <button
-                  onClick={() => setIsEditInterestsOpen(true)}
+                  onClick={() => navigate("/profile")}
                   className="bg-green-600 text-white px-2 sm:px-4 py-2 rounded-lg hover:bg-green-700"
               >
                 Edit Interests
@@ -331,7 +259,7 @@ const EventsScreen = () => {
                                     ? "bg-blue-600 text-white border-blue-600 hover:bg-blue-700"
                                     : "text-blue-600 border-blue-600 bg-transparent hover:bg-blue-600 hover:text-white"
                             }`}
-                            disabled={readOnly} title={readOnly ? "Read-only demo" : undefined}
+                            disabled={readOnly} title={readOnly ? "Sign in to mark interest" : undefined}
                             onClick={() => toggleInterested(event)}
                         >
                     <span className="inline-flex items-center justify-center gap-2 whitespace-nowrap">
@@ -400,15 +328,6 @@ const EventsScreen = () => {
                 )}
               </div>
             </div>
-        )}
-
-        {/* Edit Interests Modal */}
-        {isEditInterestsOpen && (
-            <InterestsDialog
-                open={isEditInterestsOpen}
-                onClose={() => setIsEditInterestsOpen(false)}
-                onSaved={() => setIsEditInterestsOpen(false)}
-            />
         )}
 
         {/* Save Success Popup */}

@@ -11,14 +11,8 @@ import Appevents from "./pages/Events/Appevents"
 import CrowdManagement from './pages/Heatmap/CrowdManagement';
 import Dashboard from './pages/Maps/Dashboard';
 
-import AuthPage from './pages/signup/AuthPage';
-import UserProfile from './pages/signup/UserProfile';
-import LogoutPage from './pages/signup/LogoutPage';
-import NotificationsPage from './pages/NotificationsPage';
-import MemoriesPage from './pages/MemoriesPage';
-
-
-
+import Visitor from './pages/Visitor'
+import Operations from './pages/Dashboard/Operations'
 function AppContent() {
   const location = useLocation();
   const isKiosk = location.pathname.startsWith('/kiosk');
@@ -42,14 +36,14 @@ function AppContent() {
           <Route path="/information" element={<Information />} />
           <Route path="/kiosk" element={<AppKiosk />} />
           <Route path="/dashboard/*" element={<AppDashboard />} />
-          <Route path="/auth" element={<AuthPage />} />
-          <Route path="/profile" element={<UserProfile />} />
-          <Route path="/logout" element={<LogoutPage />} />
+          <Route path="/auth" element={<Visitor mode="auth"/>} />
+          <Route path="/profile" element={<Visitor mode="profile"/>} />
+          <Route path="/logout" element={<Visitor mode="logout"/>} />
           <Route path="*" element={<NotFound />} />
           <Route path="/events/*" element={<Appevents />} />
           <Route path="/map" element={<Dashboard kiosk_mode={false}/>} />
-          <Route path="/notifications" element={<NotificationsPage />} />
-          <Route path="/memories" element={<MemoriesPage />} />
+          <Route path="/notifications" element={<div className="max-w-4xl mx-auto p-5"><Operations key="notifications" view="notifications" publicView/></div>} />
+          <Route path="/memories" element={<div className="max-w-4xl mx-auto p-5"><Operations key="memories" view="memories" publicView/></div>} />
         </Routes>
       </main>
       {!isDashboard && !isKiosk && !isAuth && !isProfile && !isLogout && <Footer />}

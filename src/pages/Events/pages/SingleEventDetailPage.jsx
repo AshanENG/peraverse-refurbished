@@ -1,4 +1,5 @@
-import { eventsBase, readOnly } from "../../../services";
+import { eventsBase } from "../../../services";
+import {api} from "../../../demo"
 import React, { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import './SingleEventdetailPage.css';
@@ -24,7 +25,7 @@ export default function SingleEventDetailPage() {
     const { id } = useParams();
     const eventId = Number.isNaN(Number(id)) ? null : Number(id);
 
-    const interestedReqIdRef = useRef(0);
+    const readOnly=!sessionStorage.getItem("visitorToken")
 
     // Fetch event details
     useEffect(() => {
@@ -82,30 +83,9 @@ export default function SingleEventDetailPage() {
         return () => controller.abort();
     }, [eventId]);
 
-    // Fetch interested status
-    useEffect(() => {
-        if (eventId == null) return;
-        const controller = new AbortController();
-        const reqId = ++interestedReqIdRef.current;
-
-        (async () => {
-            try {
-                const resp = await fetch(`${API_BASE_URL}/api/interested/status/${eventId}`, {
-                    credentials: 'include',
-                    signal: controller.signal,
-                });
-                if (!resp.ok) return;
-                const json = await resp.json();
-                if (reqId === interestedReqIdRef.current) {
-                    setIsInterested(Boolean(json.interested));
-                }
-            } catch (e) {
-                if (e.name !== 'AbortError') console.error('Failed to fetch interested status:', e);
-            }
-        })();
-
-        return () => controller.abort();
-    }, [eventId]);
+    useEffect(()=>{
+      if(!readOnly)api('account/interests','GET',undefined,true).then(ids=>setIsInterested(ids.includes(eventId))).catch(e=>setError(e.message))
+    },[eventId])
 
     const formatDate = (dateString) => {
         if (!dateString) return 'N/A';
@@ -122,61 +102,14 @@ export default function SingleEventDetailPage() {
 
     const toggleDescription = () => setIsDescriptionExpanded((v) => !v);
 
-    const handleToggleInterested = async () => {
-        if (!event || interestPending || eventId == null) return;
-        setInterestPending(true);
-
-        const prevInterested = isInterested;
-        const prevCount = Number(event.interested_count) || 0;
-        const nextInterested = !prevInterested;
-        const nextCount = Math.max(prevCount + (nextInterested ? 1 : -1), 0);
-
-        setIsInterested(nextInterested);
-        setEvent((e) => (e ? { ...e, interested_count: nextCount } : e));
-
-        const reqId = ++interestedReqIdRef.current;
-
-        try {
-            if (nextInterested) {
-                const resp = await fetch(`${API_BASE_URL}/api/interested`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    credentials: 'include',
-                    body: JSON.stringify({ event_id: eventId }),
-                });
-                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                const json = await resp.json().catch(() => null);
-
-                if (reqId === interestedReqIdRef.current && json?.interested_count != null) {
-                    setEvent((e) => (e ? { ...e, interested_count: json.interested_count } : e));
-                }
-            } else {
-                const resp = await fetch(`${API_BASE_URL}/api/interested`, {
-                    method: 'DELETE',
-                    headers: { 'Content-Type': 'application/json' },
-                    credentials: 'include',
-                    body: JSON.stringify({ event_id: eventId }),
-                });
-                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-                const json = await resp.json().catch(() => null);
-
-                if (reqId === interestedReqIdRef.current && json?.interested_count != null) {
-                    setEvent((e) => (e ? { ...e, interested_count: json.interested_count } : e));
-                }
-            }
-        } catch (err) {
-            console.error('Failed to toggle interested:', err);
-            if (reqId === interestedReqIdRef.current) {
-                setIsInterested(prevInterested);
-                setEvent((e) => (e ? { ...e, interested_count: prevCount } : e));
-                alert('Sorry, something went wrong. Please try again.');
-            }
-        } finally {
-            if (reqId === interestedReqIdRef.current) {
-                setInterestPending(false);
-            }
-        }
-    };
+    const handleToggleInterested=async()=>{
+      setInterestPending(true)
+      try{
+        const result=await api('account/interests/'+eventId,'PUT',{interested:!isInterested},true)
+        setIsInterested(!isInterested)
+        setEvent(e=>({...e,...result}))
+      }catch(e){setError(e.message)}finally{setInterestPending(false)}
+    }
 
     if (loading) {
         return (
@@ -280,7 +213,7 @@ export default function SingleEventDetailPage() {
                     </div>
 
                     {/* Rate Event button -> FeedbackPage */}
-                    {readOnly ? <p className="text-sm text-gray-600">Interests and ratings are read-only in this demo.</p> :
+                    {readOnly ? <p className="text-sm text-gray-600"><Link to="/auth">Sign in for interests and feedback</Link></p> :
                     <Link to={`/events/${eventId}/feedback`} className="rate-button">
                         <img src={RateIcon} alt="Rate" className="rate-icon" />
                         Rate Event

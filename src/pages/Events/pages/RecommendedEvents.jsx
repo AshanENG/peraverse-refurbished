@@ -1,3 +1,4 @@
+import {api} from "../../../demo"
 import { eventsBase } from "../../../services";
 import React, { useEffect, useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
@@ -17,12 +18,13 @@ const RecommendedEvents = () => {
     try {
       setLoading(true);
       setError(null);
-      const res = await fetch(`${API_BASE_URL}/api/events/recommended`, {
+      const res = await fetch(`${API_BASE_URL}/api/events`, {
         credentials: 'include',
       });
       if (!res.ok) throw new Error(`Request failed: ${res.status}`);
       const json = await res.json();
-      setItems(Array.isArray(json.items) ? json.items : []);
+      const profile=sessionStorage.getItem('visitorToken')?await api('account','GET',undefined,true):{preferences:[]}
+      setItems(json.filter(e=>e.categories.some(c=>profile.preferences.includes(c))))
     } catch (e) {
       console.error('Failed to load recommended events', e);
       setError(e.message || 'Unknown error');
@@ -71,7 +73,7 @@ const RecommendedEvents = () => {
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
           <h3 className="mt-3 text-xl font-medium text-gray-900">No recommendations yet</h3>
-          <p className="mt-1 text-gray-600">Select your interests to see personalized events.</p>
+          <p className="mt-1 text-gray-600"><Link to={sessionStorage.getItem("visitorToken")?"/profile":"/auth"}>Sign in and select interests to see personalized events.</Link></p>
         </div>
       )}
 
@@ -105,8 +107,8 @@ const RecommendedEvents = () => {
               {Array.isArray(ev.categories) && ev.categories.length > 0 && (
                 <div className="flex flex-wrap gap-2 mb-4">
                   {ev.categories.map(c => (
-                    <span key={`${ev.event_id}-${c.category_id}`} className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-full border border-blue-200">
-                      {c.category_name}
+                    <span key={`${ev.event_id}-${c}`} className="text-xs bg-blue-50 text-blue-700 px-2 py-1 rounded-full border border-blue-200">
+                      {c}
                     </span>
                   ))}
                 </div>

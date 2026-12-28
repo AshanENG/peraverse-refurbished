@@ -1,3 +1,4 @@
+import Operations from './Operations'
 import { useState } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { Sidebar } from "./components/Sidebar";
@@ -5,17 +6,9 @@ import { Header } from "./components/Header";
 
 // Import pages
 import OverviewPage from "./OverviewPage";
-import HeatmapsPage from "./HeatmapsPage";
-import FeedbackPage from "./FeedbackPage";
 import ExportPage from "./ExportPage";
-import BuildingsPage from "./BuildingsPage";
-import EventsPage from "./EventsPage";
 
 // Import Organizer management components
-import OrgMngWidget from "./OrgMngWidget";
-import OrgMngPage from "./OrgMngPage";
-import NotificationsManager from "./components/NotificationsManager";
-import MemoriesAdmin from "./components/MemoriesAdmin";
 
 
 interface OrganizerDashBoardProps {
@@ -64,17 +57,17 @@ function OrganizerDashBoard({ onLogout }: OrganizerDashBoardProps) {
 
             {/* Route Definitions */}
             <Route path="overview" element={<OverviewPage />} />
-            <Route path="heatmaps" element={<HeatmapsPage />} />
-            <Route path="feedback" element={<FeedbackPage />} />
+            <Route path="heatmaps" element={<Operations key="estimates" view="estimates"/>} />
+            <Route path="feedback" element={<Operations key="feedback" view="feedback"/>} />
             <Route path="export" element={<ExportPage />} />
-            <Route path="buildings" element={<BuildingsPage />} />
-            <Route path="events" element={<EventsPage />} />
-            <Route path="notifications" element={<NotificationsManager />} />
-            <Route path="memories" element={<MemoriesAdmin />} />
+            <Route path="buildings" element={<Operations key="buildings" view="buildings"/>} />
+            <Route path="events" element={<Operations key="events" view="events"/>} />
+            <Route path="notifications" element={<Operations key="notifications" view="notifications"/>} />
+            <Route path="memories" element={<Operations key="memories" view="memories"/>} />
 
             {/* Organizers routes */}
-            <Route path="organizers" element={<OrgMngWidget />} /> {/* List all organizers */}
-            <Route path="organizers/:id" element={<OrgMngPage />} /> {/* Edit a specific organizer */}
+            <Route path="organizers" element={<Operations key="organizers" view="organizers"/>} /> {/* List all organizers */}
+            <Route path="organizers/:id" element={<Operations key="organizers" view="organizers"/>} /> {/* Edit a specific organizer */}
 
             {/* Fallback: redirect unknown dashboard routes to overview */}
             <Route path="*" element={<Navigate to="overview" replace />} />
