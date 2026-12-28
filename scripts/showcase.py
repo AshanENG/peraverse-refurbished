@@ -126,6 +126,14 @@ def exercise():
  seen('Feedback saved')
  shot('feedback')
  end('05-visitor')
+ visit('/memories')
+ page.locator('input[name=title]').fill('Robotics lab')
+ page.locator('input[name=message]').fill('We followed a simulated campus route.')
+ button('Submit for review')
+ seen('Submitted for organizer review.')
+ shot('memory-submission')
+ button('Upvote')
+ seen('Score 1')
  visit('/logout')
  page.wait_for_url(base+'/')
  visit('/dashboard/overview')
@@ -207,11 +215,16 @@ def exercise():
   seen(content)
   if name=='organizers':
    begin()
-   field('Access').select_option('approved')
+   page.locator('select[name=status]').select_option('approved')
    button('Save access')
    seen('Demo Reader · approved')
    shot(name)
    end('10-approval')
+  elif name=='admin-memories':
+   seen('Robotics lab')
+   page.locator('article').filter(has_text='Robotics lab').get_by_text('Approve',exact=True).click()
+   seen('Saved.')
+   shot(name)
   else:shot(name)
   if name in ('admin-memories','admin-notifications'):
    field('Title').fill('Sample update')
@@ -224,6 +237,10 @@ def exercise():
  for path in ['notifications','memories']:
   visit('/'+path)
   page.locator('.pv-panel article').first.wait_for()
+  if path=='memories':seen('Robotics lab')
+  else:
+   field('Filter category').select_option('General')
+   seen('Robotics session')
   shot(path)
  for w,h,path in [(1366,768,'/dashboard/events'),(768,1024,'/dashboard/export'),(390,844,'/auth'),(390,844,'/events'),(390,844,'/dashboard/buildings'),(390,844,'/dashboard/overview')]:
   page.set_viewport_size({'width':w,'height':h})

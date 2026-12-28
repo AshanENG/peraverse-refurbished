@@ -6,11 +6,9 @@ const jwt = require("jsonwebtoken");
 const admin = session("organizer", true);
 const visitor = session("visitor");
 const invalid = (res) =>
-  res
-    .status(400)
-    .json({
-      error: "Check the fields. Use synthetic data and @example.invalid.",
-    });
+  res.status(400).json({
+    error: "Check the fields. Use synthetic data and @example.invalid.",
+  });
 const valid = (s, n) =>
   typeof s === "string" && s.trim().length > 0 && s.length <= n;
 const address = (s) =>
@@ -220,24 +218,61 @@ router.get("/feedback", session(), async (req, res) =>
     ).rows,
   ),
 );
+router.post("/account/memories", visitor, async (req, res) => {
+  const { title, message } = req.body;
+  if (!valid(title, 100) || !valid(message, 500)) return invalid(res);
+  await changed(
+    res,
+    "INSERT INTO bulletin(kind,title,message,status) VALUES('memories',$1,$2,'pending') RETURNING id",
+    [title, message],
+  );
+});
+router.get("/moderation", admin, async (req, res) => {
+  res.json(
+    (
+      await db.query(
+        "SELECT * FROM bulletin WHERE kind='memories' ORDER BY id DESC",
+      )
+    ).rows,
+  );
+});
+router.put("/moderation/:id", admin, async (req, res) => {
+  if (!["approved", "rejected"].includes(req.body.status)) return invalid(res);
+  await changed(
+    res,
+    "UPDATE bulletin SET status=$1 WHERE id=$2 AND kind='memories' RETURNING id",
+    [req.body.status, req.params.id],
+  );
+});
+router.put("/account/memories/:id/vote", visitor, async (req, res) => {
+  if (![-1, 1].includes(req.body.vote)) return invalid(res);
+  await changed(
+    res,
+    `INSERT INTO memory_votes(bulletin_id,visitor_id,vote)
+ SELECT id,$2,$3 FROM bulletin WHERE kind='memories' AND status='approved' AND id=$1
+ ON CONFLICT(bulletin_id,visitor_id) DO UPDATE SET vote=$3 RETURNING vote`,
+    [req.params.id, req.account.id, req.body.vote],
+  );
+});
 for (const kind of ["memories", "notifications"]) {
   router.get("/" + kind, async (req, res) =>
     res.json(
       (
         await db.query(
-          "SELECT * FROM bulletin WHERE kind=$1 ORDER BY id DESC",
+          "SELECT b.*,COALESCE(sum(vote),0)::int AS score FROM bulletin b LEFT JOIN memory_votes ON id=bulletin_id WHERE kind=$1 AND status='approved' GROUP BY b.id ORDER BY b.id DESC",
           [kind],
         )
       ).rows,
     ),
   );
   router.post("/" + kind, admin, async (req, res) => {
-    const { title, message } = req.body;
+    const { title, message, category = "General" } = req.body;
+    if (!["General", ...categories].includes(category)) return invalid(res);
     if (!valid(title, 100) || !valid(message, 500)) return invalid(res);
     await changed(
       res,
-      "INSERT INTO bulletin(kind,title,message) VALUES($1,$2,$3) RETURNING id",
-      [kind, title, message],
+      "INSERT INTO bulletin(kind,title,message,category) VALUES($1,$2,$3,$4) RETURNING id",
+      [kind, title, message, category],
     );
   });
   router.delete("/" + kind + "/:id", admin, async (req, res) =>

@@ -238,3 +238,13 @@ CREATE TABLE demo_participation (
  log_id integer REFERENCES entry_exit_log ON DELETE CASCADE,
  PRIMARY KEY(event_id,log_id)
 );
+
+ALTER TABLE bulletin ADD COLUMN status text DEFAULT 'approved' NOT NULL
+ CHECK(status IN ('pending','approved','rejected')),
+ ADD COLUMN category text DEFAULT 'General' NOT NULL;
+CREATE TABLE memory_votes (
+ bulletin_id integer REFERENCES bulletin ON DELETE CASCADE,
+ visitor_id varchar(255) REFERENCES visitors ON DELETE CASCADE,
+ vote smallint NOT NULL CHECK(vote IN (-1,1)),
+ PRIMARY KEY(bulletin_id,visitor_id)
+);

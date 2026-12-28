@@ -81,6 +81,17 @@ for kind in ['memories','notifications']:
  assert call(kind)[0]['id']==key
  call(kind+'/'+str(key),{},'DELETE',a)
  assert all(r['id']!=key for r in call(kind))
+memory=call('account/memories',dict(title='A demo',message='Test note'),token=v)['id']
+assert all(r['id']!=memory for r in call('memories'))
+call('moderation',token=v,status=401)
+assert call('moderation',token=a)[0]['status']=='pending'
+for state in ['approved','rejected']:
+ call('moderation/'+str(memory),dict(status=state),'PUT',a)
+ if state=='approved':
+  for vote in [1,1,-1]:
+   call(f'account/memories/{memory}/vote',dict(vote=vote),'PUT',v)
+   assert call('memories')[0]['score']==vote
+ else:assert all(r['id']!=memory for r in call('memories'))
 ok(6,'Feedback updates and local bulletin lifecycle')
 def report(fmt,day=1,query='?buildingId=B13',status=200):
  return call(f'export/attendance/{fmt}/{day}'+query,token=a,status=status,raw=True)

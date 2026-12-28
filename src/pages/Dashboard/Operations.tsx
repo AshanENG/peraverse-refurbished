@@ -12,6 +12,8 @@ type View =
   | "estimates";
 type RecordRow = {
   id: number;
+  category: string;
+  score: number;
   title: string;
   message: string;
   building_id: string;
@@ -62,11 +64,19 @@ export default function Operations({
   const [busy, setBusy] = useState(false);
   const [version, reload] = useState(0);
   const admin = !publicView && sessionStorage.getItem("role") === "Admin";
+  const [category, filterCategory] = useState("");
+  const contributor =
+    publicView &&
+    view === "memories" &&
+    !!sessionStorage.getItem("visitorToken");
   const bulletin = view === "memories" || view === "notifications";
   useEffect(() => {
     let live = true;
     setBusy(true);
-    Promise.all([api(view), view === "events" ? api("buildings") : []])
+    Promise.all([
+      api(admin && view === "memories" ? "moderation" : view),
+      view === "events" ? api("buildings") : [],
+    ])
       .then(([data, buildings]) => {
         if (live) {
           setRows(data);
@@ -91,9 +101,15 @@ export default function Operations({
       return;
     setBusy(true);
     try {
-      await api(path, method, body);
+      await api(path, method, body, contributor);
       edit(null);
-      setMessage(method === "DELETE" ? "Deleted." : "Saved.");
+      setMessage(
+        contributor && method === "POST"
+          ? "Submitted for organizer review."
+          : method === "DELETE"
+            ? "Deleted."
+            : "Saved.",
+      );
       reload((v) => v + 1);
       return true;
     } catch (e) {
@@ -107,29 +123,35 @@ export default function Operations({
     const data = Object.fromEntries(new FormData(form));
     if (
       await save(
-        editing ? view + "/" + editing.event_id : view,
+        contributor
+          ? "account/memories"
+          : editing
+            ? view + "/" + editing.event_id
+            : view,
         editing ? "PUT" : "POST",
         data,
       )
     )
       form.reset();
   }
-  const visible = rows.filter((r) =>
-    [
-      r.building_name,
-      r.event_name,
-      r.location,
-      r.title,
-      r.message,
-      r.organizer_name,
-      r.building_id,
-      r.email,
-      r.comment,
-    ]
-      .join(" ")
-      .toLowerCase()
-      .includes(query.toLowerCase()),
-  );
+  const visible = rows
+    .filter((r) => !category || r.category === category)
+    .filter((r) =>
+      [
+        r.building_name,
+        r.event_name,
+        r.location,
+        r.title,
+        r.message,
+        r.organizer_name,
+        r.building_id,
+        r.email,
+        r.comment,
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(query.toLowerCase()),
+    );
   return (
     <section className="pv-panel">
       <h2>{titles[view]}</h2>
@@ -152,7 +174,10 @@ export default function Operations({
         </p>
       )}
       {bulletin && <p>Simulated exhibition board · No external delivery</p>}
-      {admin && (view === "events" || bulletin) && (
+      {publicView && view === "memories" && !contributor && (
+        <Link to="/auth">Sign in to share or vote</Link>
+      )}
+      {(contributor || (admin && (view === "events" || bulletin))) && (
         <form
           key={editing?.event_id || 0}
           className="pv-actions"
@@ -164,6 +189,17 @@ export default function Operations({
                 Title
                 <input name="title" maxLength={100} required />
               </label>
+              {view === "notifications" && (
+                <label>
+                  Category
+                  <select name="category">
+                    <option>General</option>
+                    <option>Technology</option>
+                    <option>Design</option>
+                    <option>Engineering</option>
+                  </select>
+                </label>
+              )}
               <label>
                 Message
                 <input name="message" maxLength={500} required />
@@ -235,11 +271,13 @@ export default function Operations({
             </>
           )}
           <button disabled={busy}>
-            {editing
-              ? "Save event"
-              : bulletin
-                ? "Post locally"
-                : "Create event"}
+            {contributor
+              ? "Submit for review"
+              : editing
+                ? "Save event"
+                : bulletin
+                  ? "Post locally"
+                  : "Create event"}
           </button>
           {editing && (
             <button type="button" onClick={() => edit(null)}>
@@ -249,6 +287,19 @@ export default function Operations({
         </form>
       )}
       <div className="pv-actions">
+        {view === "notifications" && (
+          <select
+            aria-label="Filter category"
+            value={category}
+            onChange={(e) => filterCategory(e.target.value)}
+          >
+            <option value="">All categories</option>
+            <option>General</option>
+            <option>Technology</option>
+            <option>Design</option>
+            <option>Engineering</option>
+          </select>
+        )}
         <input
           aria-label="Filter records"
           placeholder="Filter records"
@@ -425,6 +476,41 @@ export default function Operations({
             <>
               <strong>{r.title}</strong>
               <p>{r.message}</p>
+              {view === "notifications" && <p>{r.category}</p>}
+              {view === "memories" && admin && (
+                <div className="pv-actions">
+                  <strong>{r.status}</strong>
+                  {["approved", "rejected"].map((status) => (
+                    <button
+                      disabled={status === r.status}
+                      key={status}
+                      onClick={() =>
+                        save("moderation/" + r.id, "PUT", { status })
+                      }
+                    >
+                      {status === "approved" ? "Approve" : "Reject"}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {view === "memories" && !admin && (
+                <div className="pv-actions">
+                  <strong>Score {r.score}</strong>
+                  {contributor &&
+                    [1, -1].map((vote) => (
+                      <button
+                        key={vote}
+                        onClick={() =>
+                          save("account/memories/" + r.id + "/vote", "PUT", {
+                            vote,
+                          })
+                        }
+                      >
+                        {vote === 1 ? "Upvote" : "Downvote"}
+                      </button>
+                    ))}
+                </div>
+              )}
               {admin && (
                 <button
                   className="danger"
