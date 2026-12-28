@@ -24,4 +24,17 @@ router.get('/building-history/:name', async (req, res) => {
   res.json(rows);
 });
 
+const estimate=require('../services/demoEstimate');
+router.get('/estimates', async(req,res)=>{
+ const {rows}=await pool.query(`
+ WITH series AS (
+ SELECT b.building_id,t,count(l.log_id)::int AS n FROM buildings b
+ CROSS JOIN generate_series(current_date+time '09:00',current_date+time '12:00',interval '5 minutes') t
+ LEFT JOIN entry_exit_log l ON l.building_id=b.building_id AND l.entry_time<=t AND (l.exit_time IS NULL OR l.exit_time>t)
+ GROUP BY b.building_id,t)
+ SELECT building_id,building_name,building_capacity,array_agg(n ORDER BY t) AS samples
+ FROM series JOIN buildings USING(building_id) GROUP BY building_id,building_name,building_capacity
+ ORDER BY substring(building_id from 2)::int`);
+ res.json(rows.map(r=>({...r,current:r.samples.at(-1),estimate:estimate(r.samples)})));
+});
 module.exports = router;

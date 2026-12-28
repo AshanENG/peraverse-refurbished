@@ -200,3 +200,28 @@ ORDER BY starts;
 
 ALTER TABLE organizer ADD COLUMN is_admin boolean NOT NULL DEFAULT false,
   ADD COLUMN session_id uuid NOT NULL DEFAULT gen_random_uuid();
+ALTER TABLE events ADD COLUMN building_id varchar(10) REFERENCES buildings;
+UPDATE events e SET building_id=b.building_id FROM buildings b WHERE b.building_name=e.location;
+ALTER TABLE events ALTER COLUMN building_id SET NOT NULL;
+ALTER TABLE visitors ADD COLUMN password_hash text, ADD COLUMN preferences text[] DEFAULT '{}', ADD UNIQUE(email);
+ALTER TABLE ratings ALTER COLUMN event_id TYPE integer USING event_id::integer;
+ALTER TABLE ratings ADD FOREIGN KEY(event_id) REFERENCES events ON DELETE CASCADE;
+CREATE TABLE bulletin (
+ id serial PRIMARY KEY, kind text NOT NULL CHECK(kind IN ('memories','notifications')),
+ title varchar(100) NOT NULL, message varchar(500) NOT NULL
+);
+INSERT INTO bulletin(kind,title,message) VALUES
+ ('notifications','Robotics session','Explore the robotics exhibit in Computer Engineering today.'),
+ ('memories','At the design table','Visitors built a miniature campus pavilion in Drawing Office 2.');
+-- Counts follow insert/delete, including from the simulator.
+CREATE FUNCTION update_interest() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ IF TG_OP='INSERT' THEN
+  UPDATE events SET interested_count=interested_count+1 WHERE event_id=NEW.event_id;
+ ELSE
+  UPDATE events SET interested_count=interested_count-1 WHERE event_id=OLD.event_id;
+ END IF;
+ RETURN NULL;
+END $$;
+CREATE TRIGGER interest_totals AFTER INSERT OR DELETE ON interested_events
+ FOR EACH ROW EXECUTE FUNCTION update_interest();

@@ -24,6 +24,7 @@ app.use('/api',require('./routes/demoCrowd'));
 app.post('/api/auth/login',require('./controllers/authController').login);
 app.get('/api/auth/session',session(),(req,res)=>res.json(req.account));
 app.use('/api/export',session(),require('./routes/attendance'));
+app.use('/api',require('./routes/management'));
 app.get('/',(req,res)=>res.json({service:'Organizer',demo:true}));
 // Error handling middleware
 app.use((err, req, res, next) => {
