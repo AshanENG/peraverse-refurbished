@@ -1,5 +1,5 @@
 -- Rebuild the synthetic day from the same identities on every run.
-TRUNCATE entry_exit_log, daily_visitor_counts, current_status RESTART IDENTITY;
+TRUNCATE demo_participation, entry_exit_log, daily_visitor_counts, current_status RESTART IDENTITY;
 WITH occupancy AS (
   SELECT building_id, floor(building_capacity *
     (CASE WHEN current_setting('demo.scenario') = 'peak' OR (building_id='B13' AND current_setting('demo.scenario')='crowded') THEN 0.82 ELSE 0.22 END
@@ -20,12 +20,11 @@ SELECT 'wave-'||n,'B13',CURRENT_DATE+time '11:35',
  CASE WHEN current_setting('demo.scenario')='departures' THEN CURRENT_DATE+time '11:55' END
 FROM generate_series(1,10) n WHERE current_setting('demo.scenario') IN ('arrivals','departures');
 
-DELETE FROM interested_events WHERE user_id LIKE 'demo-%';
-INSERT INTO interested_events(user_id,event_id)
-SELECT l.visitor_id,e.event_id FROM entry_exit_log l JOIN events e USING(building_id)
+INSERT INTO demo_participation(event_id,log_id)
+SELECT e.event_id,l.log_id FROM entry_exit_log l JOIN events e USING(building_id)
 WHERE current_setting('demo.scenario')='participation' AND exit_time IS NULL
- AND l.visitor_id LIKE 'demo-%' AND e.start_time<=CURRENT_DATE+time '12:00'
- AND e.end_time>CURRENT_DATE+time '12:00' ORDER BY l.visitor_id LIMIT 12;
+ AND e.start_time<=CURRENT_DATE+time '12:00' AND e.end_time>CURRENT_DATE+time '12:00'
+ORDER BY e.event_id,l.visitor_id LIMIT 12;
 
 INSERT INTO daily_visitor_counts(building_id,visit_date,total_visitors,unique_visitors)
 SELECT building_id, CURRENT_DATE, count(*), count(DISTINCT visitor_id)

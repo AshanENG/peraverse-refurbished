@@ -37,14 +37,14 @@ const OverviewWidget: React.FC = () => {
     "1": [
       { name: "Drawing Office 2", id: "B13" },
       { name: "Department of Manufacturing and Industrial Engineering", id: "B15" },
-      { name: "Structures Laboratory", id: "B6" },
+      { name: "Structure Lab", id: "B6" },
       { name: "Engineering Library", id: "B10" },
     ],
     "2": [
       { name: "Drawing Office 1", id: "B33" },
-      { name: "Professor E.O.E. Pereira Theatre", id: "B16" },
+      { name: "Professor E.O.E. Perera Theater", id: "B16" },
       { name: "Administrative Building", id: "B7" },
-      { name: "Security Unit", id: "B12" },
+      { name: "Lecture Room 2/3", id: "B12" },
       { name: "Department of Chemical and Process Engineering", id: "B11" },
     ],
     "3": [
@@ -64,6 +64,18 @@ const OverviewWidget: React.FC = () => {
       { name: "Engineering Carpentry Shop", id: "B1" },
     ],
     "5": [
+      { name: "Building B3", id: "B3" },
+      { name: "Building B5", id: "B5" },
+      { name: "Canteen", id: "B8" },
+      { name: "Lecture Room 10/11", id: "B9" },
+      { name: "Faculty Canteen", id: "B14" },
+      { name: "Electronic Lab", id: "B17" },
+      { name: "Washrooms", id: "B18" },
+      { name: "Building B21", id: "B21" },
+      { name: "Building B25", id: "B25" },
+      { name: "Building B26", id: "B26" },
+      { name: "Building B27", id: "B27" },
+      { name: "Department of Engineering Mathematics", id: "B32" },
       { name: "Environmental Lab", id: "B22" },
     ],
   };

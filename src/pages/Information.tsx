@@ -4,10 +4,10 @@ import { MapPin, Phone, Mail, Users, Wifi, Car, Utensils } from 'lucide-react';
 const Information: React.FC = () => {
   const venueData = {
     name: 'University Convention Center',
-    description: 'Modern venue facility designed for events and conferences with state-of-the-art amenities.',
-    capacity: 5000,
-    address: '123 Convention Center Blvd, University City',
-    phone: '(555) 123-4567',
+    description: 'EngEx 2025 · Faculty of Engineering. Facilities and opening hours below are illustrative.',
+    capacity: 34,
+    address: 'University of Peradeniya',
+    phone: 'Calls disabled',
     email: 'demo@example.invalid',
     rating: 4.8
   };
@@ -36,7 +36,7 @@ const Information: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex items-center gap-2">
             <Users size={16} className="text-blue-500" />
-            <span>Capacity: {venueData.capacity.toLocaleString()}</span>
+            <span>Demo buildings: {venueData.capacity.toLocaleString()}</span>
           </div>
           <div className="flex items-center gap-2">
             <MapPin size={16} className="text-blue-500" />

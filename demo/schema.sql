@@ -203,6 +203,13 @@ ALTER TABLE organizer ADD COLUMN is_admin boolean NOT NULL DEFAULT false,
 ALTER TABLE events ADD COLUMN building_id varchar(10) REFERENCES buildings;
 UPDATE events e SET building_id=b.building_id FROM buildings b WHERE b.building_name=e.location;
 ALTER TABLE events ALTER COLUMN building_id SET NOT NULL;
+CREATE FUNCTION clear_demo_participation() RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ DELETE FROM demo_participation WHERE event_id=OLD.event_id;
+ RETURN NEW;
+END $$;
+CREATE TRIGGER reset_participation AFTER UPDATE OF building_id,start_time,end_time ON events
+ FOR EACH ROW EXECUTE FUNCTION clear_demo_participation();
 ALTER TABLE visitors ADD COLUMN password_hash text, ADD COLUMN preferences text[] DEFAULT '{}', ADD UNIQUE(email);
 ALTER TABLE ratings ALTER COLUMN event_id TYPE integer USING event_id::integer;
 ALTER TABLE ratings ADD FOREIGN KEY(event_id) REFERENCES events ON DELETE CASCADE;
@@ -225,3 +232,9 @@ BEGIN
 END $$;
 CREATE TRIGGER interest_totals AFTER INSERT OR DELETE ON interested_events
  FOR EACH ROW EXECUTE FUNCTION update_interest();
+-- Separate simulated attendance from a visitor marking interest.
+CREATE TABLE demo_participation (
+ event_id integer REFERENCES events ON DELETE CASCADE,
+ log_id integer REFERENCES entry_exit_log ON DELETE CASCADE,
+ PRIMARY KEY(event_id,log_id)
+);

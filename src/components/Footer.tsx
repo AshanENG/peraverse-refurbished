@@ -31,7 +31,7 @@ const Footer: React.FC = () => {
           <div>
             <h4 className="text-lg font-bold mb-4">Quick Links</h4>
             <ul className="space-y-2">
-              <li><a href="/" className="hover:text-[#1E56A0] transition-colors">Dashboard</a></li>
+              <li><a href="/dashboard/overview" className="hover:text-[#1E56A0] transition-colors">Organizer dashboard</a></li>
               <li><a href="/crowd-management" className="hover:text-[#1E56A0] transition-colors">Crowd Management</a></li>
               <li><a href="/events" className="hover:text-[#1E56A0] transition-colors">Event Schedule</a></li>
               <li><a href="/information" className="hover:text-[#1E56A0] transition-colors">Information</a></li>
@@ -49,7 +49,7 @@ const Footer: React.FC = () => {
               </div>
               <div className="flex items-center gap-2">
                 <Phone size={16} />
-                <span>  AR Office: +94 81 239 3305</span>
+                <span>Local demo · Calls disabled</span>
               </div>
               <div className="flex items-center gap-2">
                 <Mail size={16} />
@@ -58,20 +58,8 @@ const Footer: React.FC = () => {
             </div>
           </div>
           
-          {/* Column 4: Emergency Contacts */}
-          <div>
-            <h4 className="text-lg font-bold mb-4">Emergency Contacts</h4>
-            <div className="flex flex-col items-center md:items-start gap-2">
-              <div className="text-red-500">
-                <strong>Health Center: 0812388152</strong>
-              </div>
-              <div className="text-amber-500">
-                <strong>Fire Brigade:  0812224444</strong>
-              </div>
-              <div className="text-emerald-500">
-                <strong>Police Station, Peradeniya: 0812388222</strong>
-              </div>
-            </div>
+          <div><h4 className="text-lg font-bold mb-4">Private demonstration</h4>
+            <p>All activity is simulated. Contact and emergency services are unavailable.</p>
           </div>
         </div>
       </div>

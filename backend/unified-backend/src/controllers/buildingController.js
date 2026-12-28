@@ -24,7 +24,12 @@ const getBuildings = async (req, res) => {
           '{}'::text[]
         ) AS exhibits
       FROM buildings b
-      LEFT JOIN exhibits e ON b.building_id = e.building_id
+      LEFT JOIN (
+        SELECT exhibit_name,building_id,exhibit_tags FROM exhibits
+        UNION ALL
+        SELECT event_name,building_id,to_jsonb(event_categories) FROM events ev
+        WHERE NOT EXISTS (SELECT 1 FROM exhibits ex WHERE ex.exhibit_name=ev.event_name AND ex.building_id=ev.building_id)
+      ) e ON b.building_id = e.building_id
       GROUP BY b.building_id, b.building_name, b.building_capacity
       ORDER BY b.building_id
     `);
@@ -58,7 +63,12 @@ const getBuildingById = async (req, res) => {
           '{}'::text[]
         ) AS exhibits
       FROM buildings b
-      LEFT JOIN exhibits e ON b.building_id = e.building_id
+      LEFT JOIN (
+        SELECT exhibit_name,building_id,exhibit_tags FROM exhibits
+        UNION ALL
+        SELECT event_name,building_id,to_jsonb(event_categories) FROM events ev
+        WHERE NOT EXISTS (SELECT 1 FROM exhibits ex WHERE ex.exhibit_name=ev.event_name AND ex.building_id=ev.building_id)
+      ) e ON b.building_id = e.building_id
       WHERE b.building_id = $1
       GROUP BY b.building_id, b.building_name, b.building_capacity
     `, [id]);

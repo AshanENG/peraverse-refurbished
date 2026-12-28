@@ -5,21 +5,11 @@ if(process.env.EVENT_API_BASE_URL && !/^http:\/\/(localhost|127\.0\.0\.1):[0-9]+
 const pool = require("./db");  // PostgreSQL connection pool
 // Start periodic event sync
 // require("./fetchAndSyncEvents");
-const cookieParser = require("cookie-parser"); // Middleware to parse cookies
-                    /*"Parse cookies" means reading the HTTP Cookie header from incoming 
-                    requests and turning it into a usable JavaScript object 
-                    (so you can access cookies as req.cookies.foo).*/
-const { v4: uuidv4 } = require("uuid");  // For generating unique user IDs
 const cors = require("cors"); // Middleware to enable CORS (Cross-Origin Resource Sharing)
 
 // routes
 const eventRoutes = require("./routes/events.routes");
-const ratingsRoutes = require("./routes/ratings.routes");
 const eventListRoutes = require("./routes/eventlist.routes");
-const interestsRouter = require("./routes/interests.routes");
-const userinterestsRouter = require("./routes/userinterests.routes");
-const notificationsRoutes = require("./routes/notifications.routes");
-const memoriesRoutes = require("./routes/memories.routes");
 
 // set the main port
 const app = express();
@@ -37,21 +27,6 @@ app.use(
 );
 
 app.use(express.json());  //put json data into req.body
-app.use(cookieParser());  // put cookies into req.cookies
-
-// Set a stable userId cookie if missing
-app.use((req, res, next) => {
-    if (!req.cookies.userId) {
-        res.cookie("userId", uuidv4(), {
-            httpOnly: true,
-            sameSite: "lax",
-            secure: false,
-            maxAge: 31536000000, // 1 year
-            path: "/",
-        });
-    }
-    next();
-});
 
 // ------------------- TEST ROUTE -------------------
 app.get("/", async (req, res) => {
@@ -88,7 +63,7 @@ app.get("/", async (req, res) => {
 // Public visitor service remains read-only. Do not mount legacy write paths.
 app.use((req,res,next)=>req.method==='GET'?next():res.sendStatus(405));
 app.use('/api/events',eventListRoutes);
-app.use('/api',eventRoutes);
+app.use('/api', (req,res,next)=>req.path.startsWith('/events/')?eventRoutes(req,res,next):next());
 
 // ------------------- START SERVER -------------------
 app.use('/heatmap', require('./heatmap/heatmap'));
@@ -144,25 +119,16 @@ io.on("connection", (socket) => {
   });
 });
 
-// --- REST endpoints for map + building info ---
-app.get("/api/buildings", (req, res) => {
-  const withTraffic = {
-    ...buildings,
-    features: buildings.features.map(f => ({
-      ...f,
-      properties: { ...f.properties, traffic: traffic[f.properties.id] }
-    }))
-  };
-  res.json(withTraffic);
+// The archived GeoJSON stubs referenced absent variables. Read the shared
+// canonical keys and current crowd used by the SVG instead.
+const siteQuery = `SELECT building_id,building_name,building_capacity,current_crowd AS traffic
+ FROM buildings JOIN current_status USING(building_id)`;
+app.get('/api/buildings',async(req,res)=>res.json((await pool.query(siteQuery)).rows));
+app.get('/api/building/:id',async(req,res)=>{
+ const {rows}=await pool.query(siteQuery+' WHERE building_id=$1',[req.params.id.toUpperCase()]);
+ if(!rows.length)return res.status(404).json({error:'Unknown building'});
+ res.json(rows[0]);
 });
-
-app.get("/api/building/:id", (req, res) => {
-  const id = Number(req.params.id);
-  if (!detailsById[id]) return res.status(404).json({ error: "Not found" });
-  res.json({ ...detailsById[id], traffic: traffic[id] });
-});
-
-
 
 app.get('/map', async (req, res) => {
   try {
@@ -179,7 +145,7 @@ app.get('/map', async (req, res) => {
 app.get("/api/search", async (req, res) => {
   const { query, category, zone, subzone } = req.query;
 
-  if (!query) {
+  if (typeof query !== 'string' || !query.trim() || query.length>150) {
     return res.status(400).json({ error: "Query parameter 'q' is required" });
   }
 

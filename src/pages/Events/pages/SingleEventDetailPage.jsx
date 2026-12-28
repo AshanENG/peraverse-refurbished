@@ -1,6 +1,6 @@
 import { eventsBase } from "../../../services";
 import {api} from "../../../demo"
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import './SingleEventdetailPage.css';
 
@@ -206,7 +206,7 @@ export default function SingleEventDetailPage() {
                             <img src={StarIcon} alt="Interested" className="detail-icon" />
                             <div className="detail-content">
                                 <div className="detail-value">
-                                    {Number(event.interested_count) || 0} People Interested
+                                    {Number(event.interested_count) || 0} interested · {event.participants} attending
                                 </div>
                             </div>
                         </div>
