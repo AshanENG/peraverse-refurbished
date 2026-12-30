@@ -1,0 +1,319 @@
+Phase R2 · selected command output · synthetic loopback · 2026-12-30 UTC
+Final code 18ebec3. Per-run scope is explained in the test report.
+npm run build
+vite v7.3.8 building client environment for production...
+✓ 2241 modules transformed.
+✓ built in 9.66s
+
+== core3 ==
+PASS G01 graph integrity
+PASS G02 connected assignments
+PASS G03 B10
+PASS G03 B2
+PASS G03 B16
+PASS G03 B20
+PASS V01 stable ID
+PASS V02 normalized alias
+PASS V03 missing and unmapped
+PASS V04 invalid 0
+PASS V04 invalid 1
+PASS V04 invalid 2
+PASS V04 invalid 3
+PASS V04 invalid 4
+PASS V04 invalid 5
+PASS V05 ambiguous
+PASS N01 add
+PASS N02 move updates geometry
+PASS N03 link and bend
+PASS N04 dependent node
+PASS N05 disconnect
+PASS N06 unlink and remove
+PASS N07 invalid 0
+PASS N07 invalid 1
+PASS N07 invalid 2
+PASS N07 invalid 3
+PASS N07 invalid 4
+PASS B01 reassign
+PASS B02 unassign
+PASS B03 reject 38
+PASS B03 reject 89
+PASS B03 reject 999
+PASS B04 fixture intact
+
+== paths3 ==
+B1 0>1>2>3>6>41>39>40
+B2 0>1>2>3>6>41>39>37>38
+B6 0>1>18>16>14>15
+B7 0>1>18>85>58>57
+B10 0>1>2>7>9>94>95
+B11 0>1>18>85>93>88
+B13 0>1>18>16>17>13>19>20
+B14 0>1>2>7>8
+B15 0>1>2>7>9>10
+B16 0>1>18>85>93>76>77>78>80>81
+B18 0>1>18>85>93>76>72>69>66>67>68
+B20 0>1>18>85>93>76>77>78>79>92
+B21 0>1>18>16>17>21>23>24>26>53>54>56
+B22 0>1>18>16>17>21>23>24>25
+B23 0>1>18>16>17>13>19>32>33>45>49>50
+B24 0>1>18>16>17>13>19>32>33>45>46>47>48
+B28 0>1>18>16>17>21>23>24>26>27
+B29 0>1>18>16>17>13>19>32>33>34>35
+B30 0>1>18>16>17>21>23>28>30
+B31 0>1>18>85>93>76>77>78>79>62>60>61
+B32 0>1>18>85>93>76>72>73>75
+B33 0>1>18>85>93>76>72>69>66>65>86>87
+B34 0>1>18>85>93>76>72>69>71
+89 unreachable
+90 unreachable
+91 unreachable
+
+== integration.3 ==
+reset { buildings: '34', occupancy: '831' }
+PASS H01 Admin login, denial and protected administrator
+PASS H02 Registration, approval, reader permissions, revocation and removal
+PASS H03 Single event writer, validation, creation, move and deletion visible on 3036
+PASS H04 Capacity guard, propagation and rollback
+PASS H05 Visitor account isolation, preferences and idempotent interest totals
+PASS H06 Feedback updates and local bulletin lifecycle
+PASS H07 Empty report and invalid filters
+normal { buildings: '34', occupancy: '831' }
+PASS H08 normal B13 62 active / 66 visits, CSV, PDF, history, EMA for all buildings
+peak { buildings: '34', occupancy: '2595' }
+PASS H09 peak B13 182 active / 186 visits, CSV, PDF, history, EMA for all buildings
+crowded { buildings: '34', occupancy: '951' }
+PASS H10 crowded B13 182 active / 186 visits, CSV, PDF, history, EMA for all buildings
+arrivals { buildings: '34', occupancy: '841' }
+PASS H11 arrivals B13 72 active / 76 visits, CSV, PDF, history, EMA for all buildings
+departures { buildings: '34', occupancy: '831' }
+PASS H12 departures B13 62 active / 76 visits, CSV, PDF, history, EMA for all buildings
+participation { buildings: '34', occupancy: '831' }
+PASS H13 participation B13 62 active / 66 visits, CSV, PDF, history, EMA for all buildings
+reset { buildings: '34', occupancy: '831' }
+PASS H14 Reset clears accounts, active sessions and simulated participation
+
+== phase-r-live.3 ==
+reset { buildings: '34', occupancy: '831' }
+PASS L01 anonymous, reader, revoked and visitor
+Starting revision 63
+peak { buildings: '34', occupancy: '2595' }
+normal { buildings: '34', occupancy: '831' }
+PASS L02 graph writes, readback, conflict, restoration, traffic isolation
+PASS L03 venue change across services
+
+== phase-r-browser.3 ==
+Initial graph revision 72
+Verified rendered route 92 18 points
+PASS W01 listing to route
+Verified rendered route 93 25 points
+Verified rendered route 92 18 points
+PASS W02 assignment round trip
+Verified rendered route 92 18 points
+Verified rendered route 38 8 points
+Verified rendered route 81 21 points
+Verified rendered route 95 7 points
+PASS W03 detail, legacy, narrow, reload, invalid and Back
+
+== showcase.3 ==
+Chromium 156.0.8078.79
+reset { buildings: '34', occupancy: '831' }
+UI home
+UI information
+UI events
+UI details
+UI map
+UI search
+UI route
+UI normal
+peak { buildings: '34', occupancy: '2595' }
+UI peak
+UI peak-summary
+normal { buildings: '34', occupancy: '831' }
+UI visitor-login
+UI registration
+UI profile
+UI recommended
+UI feedback
+UI memory-submission
+UI organizer-login
+UI organizer-registration
+UI overview
+UI filtered
+UI report
+UI download
+UI empty
+UI event-management
+UI building-management
+UI prediction
+UI organizers
+UI reviews
+UI admin-notifications
+UI admin-memories
+UI notifications
+UI memories
+UI 1366-dashboard-events
+UI 768-dashboard-export
+UI 390-auth
+UI 390-events
+UI 390-dashboard-buildings
+UI 390-dashboard-overview
+UI reader
+PASS browser journey
+
+== phase-r2-pan.3 ==
+PASS route zoom and pan 390
+PASS route zoom and pan 768
+PASS route zoom and pan 1366
+PASS route zoom and pan 1920
+
+== phase-r2-socket.3 ==
+PASS reconnect and route to 92 on a new real socket
+
+== socket3 ==
+PASS B1 40
+PASS B2 38
+PASS B3 unassigned
+PASS B4 unassigned
+PASS B5 unassigned
+PASS B6 15
+PASS B7 57
+PASS B8 unassigned
+PASS B9 unassigned
+PASS B10 95
+PASS B11 88
+PASS B12 unassigned
+PASS B13 20
+PASS B14 8
+PASS B15 10
+PASS B16 81
+PASS B17 unassigned
+PASS B18 68
+PASS B19 unassigned
+PASS B20 92
+PASS B21 56
+PASS B22 25
+PASS B23 50
+PASS B24 48
+PASS B25 unassigned
+PASS B26 unassigned
+PASS B27 unassigned
+PASS B28 27
+PASS B29 35
+PASS B30 30
+PASS B31 61
+PASS B32 75
+PASS B33 87
+PASS B34 71
+PASS isolated 89
+PASS isolated 90
+PASS isolated 91
+
+M01 temporary assignment, restart, restore and reset
+normal { buildings: '34', occupancy: '831' }
+peak { buildings: '34', occupancy: '2595' }
+M01 saved revision 31
+normal { buildings: '34', occupancy: '831' }
+PASS M01 restarted, replayed and restored
+{
+  revision: 33,
+  nodes: 98,
+  edges: 105,
+  connected: 95,
+  isolated: [ 89, 90, 91 ]
+}
+{
+  revision: 34,
+  nodes: 98,
+  edges: 105,
+  connected: 95,
+  isolated: [ 89, 90, 91 ]
+}
+{
+  revision: 34,
+  nodes: 98,
+  edges: 105,
+  connected: 95,
+  isolated: [ 89, 90, 91 ]
+}
+reset { buildings: '34', occupancy: '831' }
+UI and responsive exercises
+PASS M02 role UI, recommendations, venue move, stale link and detail
+PASS M03 responsive, unavailable, invalid, ambiguous, retry, stale write, conflict, zoom and pan
+Seed comparison after the first full regression rerun
+reset { buildings: '34', occupancy: '831' }
+{
+  revision: 63,
+  nodes: 98,
+  edges: 105,
+  connected: 95,
+  isolated: [ 89, 90, 91 ]
+}
+PASS SQL full graph equals revision 1 including B20 to 92
+Main capture
+Initial graph revision 46
+Verified rendered route 92 18 points
+PASS W01 listing to route
+Verified rendered route 93 25 points
+Verified rendered route 92 18 points
+PASS W02 assignment round trip
+Verified rendered route 92 18 points
+Verified rendered route 38 8 points
+Verified rendered route 81 21 points
+Verified rendered route 95 7 points
+PASS W03 detail, legacy, narrow, reload, invalid and Back
+showcase/phase-r/r2-take-02/clips/C-detail.webm 9.2
+showcase/phase-r/r2-take-02/clips/C-eoe.webm 10.04
+showcase/phase-r/r2-take-02/clips/C-mobile.webm 6.88
+showcase/phase-r/r2-take-02/clips/C-workshop.webm 9.0
+showcase/phase-r/r2-take-02/recordings/A-visitor.webm 13.24
+showcase/phase-r/r2-take-02/recordings/B-editor.webm 44.64
+Media decode · name, codec, width, height, seconds, frames, maximum time step
+A-visitor.webm vp8 1920 1080 13.24 331 0.04
+A-visitor.mp4 h264 1920 1080 13.24 331 0.04
+B-editor.webm vp8 1920 1080 44.64 1116 0.04
+B-editor.mp4 h264 1920 1080 44.64 1116 0.04
+C-detail.webm vp8 1920 1080 9.2 230 0.04
+C-detail.mp4 h264 1920 1080 9.2 230 0.04
+C-eoe.webm vp8 1920 1080 10.04 251 0.04
+C-eoe.mp4 h264 1920 1080 10.04 251 0.04
+C-mobile.webm vp8 390 844 6.88 172 0.04
+C-mobile.mp4 h264 390 844 6.88 172 0.04
+C-workshop.webm vp8 1920 1080 9.0 225 0.04
+C-workshop.mp4 h264 1920 1080 9.0 225 0.04
+01-list.png 1920 1080
+02-selected.png 1920 1080
+03-route.png 1920 1080
+04-overview.png 1920 1080
+05-coordinate.png 1920 1080
+05a-added.png 1920 1080
+05b-edge.png 1920 1080
+06-original.png 1920 1080
+07-reassigned.png 1920 1080
+07a-visitor.png 1920 1080
+08-restored.png 1920 1080
+08a-visitor.png 1920 1080
+09-detail.png 1920 1080
+10-detail-route.png 1920 1080
+11-workshop.png 1920 1080
+11a-eoe.png 1920 1080
+12-library-mobile.png 390 844
+library-1366.png 1366 768
+library-1920.png 1920 1080
+library-390.png 390 844
+library-768.png 768 1024
+persisted-editor.png 1920 1080
+persisted-route.png 1920 1080
+Pan capture
+PASS route zoom and pan 1920
+C-pan.webm vp8 1920 1080 16.76 419 0.04
+C-pan.mp4 h264 1920 1080 16.76 419 0.04
+Final graph state after rerunning on the pan fix
+reset { buildings: '34', occupancy: '831' }
+{
+  revision: 80,
+  nodes: 98,
+  edges: 105,
+  connected: 95,
+  isolated: [ 89, 90, 91 ]
+}
+PASS SQL full graph equals revision 1 including B20 to 92

@@ -1,4 +1,7 @@
 # Phase R verification ledger
+
+> **R2 update · 30 December 2026** — [Live validation and handoff](../PHASE-R2-HANDOFF.md) · [Walkthroughs and screenshots](../docs/PHASE-R2-ASSET-INDEX.md). Earlier results below retain their original scope and status.
+
 Baseline c9968e5. Implementation through cfb537f. Remote GitHub source was available. The selected cloud executor failed before shell startup. No local worktree, listener, Node, PostgreSQL, Chromium, ffmpeg or actual reset could be inspected or run. No billing entitlement was verifiable, so no Actions job was requested. No existing H–J success is counted as R.
 
 Two isolated V8 groups passed, 59 successful cases and zero failed cases. The first executed the test body with the reviewed model, resolver and JSON fixture injected, excluding Node imports and substituting get/getAll for decoded parameters. The second executed the extracted original shortest-path functions with unit weights. These results do not cover Turf or the surrounding runtime.

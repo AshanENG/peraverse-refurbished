@@ -1,4 +1,7 @@
 # Phase R handoff · partial
+
+> **R2 update · 30 December 2026** — [Live validation and handoff](PHASE-R2-HANDOFF.md) · [Walkthroughs and screenshots](docs/PHASE-R2-ASSET-INDEX.md). Earlier results below retain their original scope and status.
+
 Private [AshanENG/peraverse-refurbished](https://github.com/AshanENG/peraverse-refurbished/tree/restore/personal-contributions), branch restore/personal-contributions. Based on restore/final-completion at c9968e56164b2e3019bf6f4478463b2fbbf93dfe. Use the branch history for the packaging commit. No main merge or release. Keep Phase J for the verified demonstration.
 
 ## Delivered
