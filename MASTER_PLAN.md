@@ -344,3 +344,7 @@ The approved extension has reached the private handoff. The A–F tracker above 
 ## Phase R · personal contribution recovery
 
 Preserve c9968e5 and its media. Audit the September prototype, October fork and later branch separately. Restore event selection before routing, reconcile graph integrity, adapt the editor to authenticated organizer access, then verify persistence and capture new evidence separately. No historical deployment or public release is assumed.
+
+## Phase R verification status
+
+[Phase R handoff](PHASE-R-HANDOFF.md) · **Partial**. Event links, persisted navigation and admin tools are implemented on the private branch. Only isolated graph and resolver checks ran. Use Phase J for validated footage. Live regression, restart and capture remain open.
