@@ -5,7 +5,7 @@ import './Map.css';
 import {
   map, 
   initMap, 
-  buildingToNode, 
+  disposeMap, 
   drawRoute, 
   addBuildingClickListner, 
   getUserPosition, 
@@ -34,6 +34,7 @@ function MapComponent() {
     // Initialize the map
     initMap('map');
     mapRef.current = map;
+    return ()=>{disposeMap();mapRef.current=null};
 
   }, []);
   useEffect(() => {

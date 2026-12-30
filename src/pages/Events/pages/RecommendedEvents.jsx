@@ -1,3 +1,4 @@
+import Directions from '../components/Directions'
 import {api} from "../../../demo"
 import { eventsBase } from "../../../services";
 import React, { useEffect, useState, useMemo } from 'react';
@@ -113,6 +114,7 @@ const RecommendedEvents = () => {
                   ))}
                 </div>
               )}
+              <Directions event={ev} />
               <Link
                 to={`/events/${ev.event_id}`}
                 className="mt-1 w-full inline-block text-center bg-blue-600 text-white font-medium py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors"

@@ -7,7 +7,7 @@ import {
   addMessageListner, 
   sendMessage,
   startGPS,
-  buildingToNode,
+  directions, whenReady, reveal,
   drawRoute,
   stopGps, 
   getUserPosition,
@@ -16,14 +16,22 @@ import {
   highlightSelectedBuilding
 } from "./map_module";
 import buildingApiService from "./buildingApi";
-import mapping from "./mappings.json";
+import {useLocation} from "react-router-dom";
+import {resolveVenue} from "./resolveVenue";
+import {eventsBase} from "../../services";
 import { other_buildings } from "./buildingData";
 // Removed MobileSearchBar and useSearchBar imports - not needed for this component
 
 export default function MapExtra({kiosk_mode=false}) {
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const [selectedBuilding, setSelectedBuilding] = useState(null);
-  const fetchedBuilding = useRef([]);
+  const {search}=useLocation();
+  const [venues,setVenues]=useState([]);
+  const [issue,setIssue]=useState('');
+  const [eventId,setEventId]=useState(null);
+  const [generation,refresh]=useState(0);
+  const [routeTry,request]=useState(0);
+  const [ready,setReady]=useState(false);
   const [navStatus, setNavStatus] = useState("");
   const [bookmarkStatus, setBookmarkStatus] = useState("");
   const [isClosing, setIsClosing] = useState(false);
@@ -33,22 +41,18 @@ export default function MapExtra({kiosk_mode=false}) {
 
   // Removed mobile search functionality - not needed for this component
 
-  // Engineering themed dummy building data (extend as needed)
-
-  const getBuildingInfo = (buildingId) => {
-    console.log(`To be found building at 71: ${buildingId}`)
-    console.log(`=================================================================================================`);
-    fetchedBuilding.current.forEach(b => {
-      
-      console.log(`Building in list: ${b.building_id} ${b.building_name} mapped to ${buildingApiService.mapDatabaseIdToSvgId(b.building_id)}`);
-      
-    });
-    console.log(`=================================================================================================`);
-    const building = fetchedBuilding.current.find(b => buildingId === buildingApiService.mapDatabaseIdToSvgId(b.building_id));
-    console.log(`found building at 71: ${building}`)
-    return building;
-  };
-
+  const getBuildingInfo = svg => venues.find(v=>v.svg===svg);
+  const venue=getBuildingInfo(selectedBuilding);
+  function select(svg,id=null) {
+    setIsNavigating(false);
+    drawRoute(null);
+    setIssue('');
+    setNavStatus('');
+    setEventId(id);
+    setSelectedBuilding(svg);
+    setIsSheetOpen(true);
+    try {reveal(svg)} catch(e){setIssue(e.message)}
+  }
   function hashCode(str) {
     let h = 0;
     for (let i = 0; i < str.length; i++) {
@@ -159,115 +163,47 @@ export default function MapExtra({kiosk_mode=false}) {
     }
   };
 
-  useEffect(() => {
-    // Listen for building clicks from the map module
-    const unsubscribe = addBuildingClickListner((buildingId) => {
-      
-      setSelectedBuilding(buildingId);
-      setIsSheetOpen(true);
-    });
-
-    // Expose a global function so the bookmarks sidebar can open this sheet
-    window.showBuildingInfo = (buildingId, buildingName) => {
-      setSelectedBuilding(buildingId);
-      setIsSheetOpen(true);
-      // Optionally highlight building on the map if available
-      try {
-        if (typeof window.highlightBuilding === "function") {
-          window.highlightBuilding(buildingId);
-        }
-      } catch {}
+  useEffect(()=>{
+    const remove=addBuildingClickListner(svg=>select(svg));
+    window.showBuildingInfo=svg=>{
+      if(/^b\d+[A-Z]?$/.test(svg)) select(svg);
+      else setIssue('Choose a mapped campus building.');
     };
+    window.map=map;
+    return ()=>{remove();delete window.showBuildingInfo;delete window.map};
+  },[]);
 
-    // Expose the map object globally so Dashboard can access it
-    if (map) {
-      window.map = map;
-    }
-
-    return () => {
-      if (typeof unsubscribe === "function") unsubscribe();
-      try { delete window.showBuildingInfo; } catch {}
-      try { delete window.map; } catch {}
-    };
-  }, [map]);
-
-  useEffect(() => {
-    try {
-      const params = new URLSearchParams(window.location.search);
-      const loc = params.get('location');
-      console.log("URL param location:", loc);
-      if (loc) {
-        // Delay slightly to ensure map has initialized
-        setTimeout(() => {
-          const mapCode = mapping.name_to_svg[loc] || null;
-          if (mapCode) {
-            highlightSelectedBuilding(mapCode);
-            setSelectedBuilding(mapCode);
-            setIsSheetOpen(true);
-          }
-          
-          console.log("Highlighting building by name:", loc, "->", mapCode);
-        }, 500);
-  
-        // ✅ Clear the query param after first use so it doesn’t trigger again
-        const url = new URL(window.location);
-        url.searchParams.delete('location');
-        window.history.replaceState({}, '', url); 
+  useEffect(()=>{
+    let live=true;
+    setIsNavigating(false);
+    setIsSheetOpen(false);
+    setSelectedBuilding(null);
+    setIssue('');
+    setReady(false);
+    drawRoute(null);
+    async function load() {
+      const [mounted,response]=await Promise.all([
+        whenReady(),fetch(eventsBase+'/api/venues',{signal:AbortSignal.timeout(10000)})
+      ]);
+      if(!mounted || !response.ok)throw Error('Map data unavailable.');
+      const data=await response.json();
+      if(!live)return;
+      setVenues(data);
+      setReady(true);
+      const params=new URLSearchParams(search);
+      const destination=resolveVenue(data,params);
+      if(!destination)return;
+      const id=params.get('event');
+      if(id){
+        const response=await fetch(eventsBase+'/api/events/'+id,{signal:AbortSignal.timeout(8000)});
+        if(!response.ok || (await response.json()).building_id!==destination.id)
+          throw Error('This event changed. Return to Events to select its current venue.');
       }
-    } catch (e) {
-      console.error("Redirect flow error:", e);
+      if(live)select(destination.svg,id);
     }
-  }, []);
-
-  const nameToMapCode = {
-    "Drawing Office 2": "b13",
-    "Department of Manufacturing and Industrial Engineering": "b15",
-    "Corridor": null,
-    "Lecture Room (middle-right)": null,
-    "Structures Laboratory": "b6",
-    "Lecture Room (bottom-right)": "b9",
-    "Engineering Library": "b10",
-    "Process Laboratory": null,
-    "Faculty Canteen": "b14",
-
-    "Drawing Office 1": "b33",
-    "Professor E.O.E. Pereira Theatre": "b16",
-    "Administrative Building": "b7",
-    "Security Unit": "b12",
-    "Department of Chemical and Process Engineering": "b11",
-    "Department of Engineering Mathematics / Department of Engineering Management / Computer Center": "b32",
-
-    "Department of Electrical and Electronic Engineering": "b34",
-    "Department of Computer Engineering": "b20",
-    "Electrical and Electronic Workshop": "b19",
-    "Surveying Lab": "b31",
-    "Soil Lab": "b31",
-    "Materials Lab": "b28",
-    "Electronic Lab": "b17",
-    "Environmental Lab": "b22",
-
-    "Fluids Lab": "b30",
-    "New Mechanics Lab": "b24",
-    "Applied Mechanics Lab": "b23",
-    "Thermodynamics Lab": "b29",
-    "Generator Room": null,
-    "Engineering Workshop": "b2",
-    "Engineering Carpentry Shop": "b1"
-  };
-
-  useEffect(() => {
-    buildingApiService.getAllBuildings()
-    .then((r) => {
-      console.log(`at 169 MapExtra:`);
-      console.log(r);
-      fetchedBuilding.current = [...r, ...other_buildings];
-      console.log("at 173 MapExtra");
-      console.log(fetchedBuilding.current);
-    })
-    .catch((e) => console.log("Error fetching building") );
-
-    
-  }, []);
+    load().catch(e=>{if(live)setIssue(e.message)});
+    return ()=>{live=false};
+  },[search,generation]);
 
   useEffect(() => addGpsListner(drawMarker), []);
 
@@ -452,21 +388,22 @@ export default function MapExtra({kiosk_mode=false}) {
     };
   }, [map]);
   
-  useEffect(() => {
-    
-    if (!isNavigating) {
-      drawRoute(undefined);
-      return;
-    }
-    const node = buildingToNode(selectedBuilding);
-    const update = coords => {
-      if (coords && node != null) sendMessage('position-update', { coords, node });
-    };
-    const offRoute = addMessageListner('route-update', drawRoute);
-    const offGps = addGpsListner(update);
-    update(getUserPosition());
-    return () => { offGps(); offRoute(); };
-  }, [isNavigating, selectedBuilding]);
+  useEffect(()=>{
+    if(!isNavigating || !venue)return;
+    drawRoute(null);
+    setNavStatus('Calculating directions…');
+    return directions({venue:venue.id,eventId,coords:getUserPosition()},result=>{
+      if(!result?.route) {
+        setIsNavigating(false);
+        setNavStatus(result?.error||'Route unavailable. Retry navigation.');
+        setIsSheetOpen(true);
+        return;
+      }
+      drawRoute(result.route);
+      setIsSheetOpen(false);
+      setNavStatus('');
+    });
+  },[isNavigating,venue,eventId,routeTry]);
 
   // When selected building changes, reflect bookmark status from cookie
   useEffect(() => {
@@ -502,6 +439,9 @@ export default function MapExtra({kiosk_mode=false}) {
 
   return (
     <div style={{ position: "relative" }}>
+      {issue && <div role="alert" style={{position:'fixed',top:175,left:16,right:16,zIndex:10002,background:'white',padding:14}}>
+        {issue} <button onClick={()=>ready?refresh(n=>n+1):window.location.reload()}>Retry</button> · <a href="/events">Events</a>
+      </div>}
       <style>{`
         .map-legend{display:none !important;}
         .dashboard-filter-card{display:none !important;}
@@ -615,7 +555,7 @@ export default function MapExtra({kiosk_mode=false}) {
         }}>
           <button
             type="button"
-            aria-label="Cancel navigation"
+            onClick={()=>setIsNavigating(false)} aria-label="Cancel navigation"
             style={{
               background: "linear-gradient(90deg, #2563eb 0%, #4338CA 100%)",
               color: "#ffffff",
@@ -757,7 +697,7 @@ export default function MapExtra({kiosk_mode=false}) {
             />
           </div>
           <div style={{ display: "flex", alignItems: "center" }}>
-            <div className="iem-title">{getBuildingInfo(selectedBuilding)?.building_name || "Selected Building"}</div>
+            <div className="iem-title">{getBuildingInfo(selectedBuilding)?.building_name || "Selected Building"} {venue?.label && " · "+venue.label}</div>
             <button
               onClick={() => setIsSheetOpen(false)}
               aria-label="Close"
@@ -779,7 +719,7 @@ export default function MapExtra({kiosk_mode=false}) {
             
             <div style={{ marginBottom: 8 }}>
               <div style={{ color: "#111827", fontWeight: 600, marginBottom: 6 }}>Description</div>
-              <div style={{ color: "#374151" }}>{getBuildingInfo(selectedBuilding)?.description}</div>
+              <div style={{ color: "#374151" }}>{!ready?'Loading venue…':venue?.routable?'Directions use a simulated starting point.':'No verified route for this venue.'}</div>
             </div>
 
             {getBuildingInfo(selectedBuilding)?.exhibits && getBuildingInfo(selectedBuilding).exhibits.length > 0 && (
@@ -881,24 +821,10 @@ export default function MapExtra({kiosk_mode=false}) {
                 type="button"
                 className="iem-btn iem-btn-gradient"
                 onClick={() => {
-                  if(isNavigating){
-                    setIsNavigating(false);
-                    setTimeout(() => {
-                      setIsNavigating(true);
-                    }, 50);
-                    return;
-                  }
-                  setNavStatus("Starting navigation...");
-                  setTimeout(() => setNavStatus(""), 2000);
-                  //setIsNavigating(false);
+                  request(t=>t+1);
                   setIsNavigating(true);
-                  setIsClosing(true);
-                  setTimeout(() => {
-                    setIsSheetOpen(false);
-                    setIsClosing(false);
-                  }, 300);
-                  console.log("Navigate to", selectedBuilding);
                 }}
+                disabled={!ready||!venue?.routable}
                 aria-label="Navigate"
               >
                 <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>

@@ -1,3 +1,4 @@
+import Directions from '../components/Directions'
 import { eventsBase } from "../../../services";
 import {api} from "../../../demo"
 import React, { useState, useEffect, useMemo } from "react";
@@ -252,6 +253,7 @@ const EventsScreen = () => {
                         </div>
                       </div>
 
+              <Directions event={event} />
                       <div className="mt-4 flex gap-2">
                         <button
                             className={`flex-1 py-2 px-2 disabled:opacity-60 disabled:cursor-not-allowed rounded-lg font-medium border transition-colors ${

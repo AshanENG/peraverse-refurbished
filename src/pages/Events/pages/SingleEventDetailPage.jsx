@@ -1,3 +1,4 @@
+import Directions from '../components/Directions'
 import { eventsBase } from "../../../services";
 import {api} from "../../../demo"
 import React, { useState, useEffect } from 'react';
@@ -177,6 +178,7 @@ export default function SingleEventDetailPage() {
                         </div>
                     </div>
 
+              <Directions event={event} />
                     <button
                         className={`interested-button ${isInterested ? 'active' : ''}`}
                         onClick={handleToggleInterested}
