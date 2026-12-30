@@ -51,7 +51,7 @@ export default function MapExtra({kiosk_mode=false}) {
     setEventId(id);
     setSelectedBuilding(svg);
     setIsSheetOpen(true);
-    try {reveal(svg)} catch(e){setIssue(e.message)}
+    try {reveal(svg)} catch(e){setSelectedBuilding(null);setIsSheetOpen(false);setIssue(e.message)}
   }
   function hashCode(str) {
     let h = 0;
@@ -180,6 +180,7 @@ export default function MapExtra({kiosk_mode=false}) {
     setSelectedBuilding(null);
     setIssue('');
     setReady(false);
+    highlightSelectedBuilding(null);
     drawRoute(null);
     async function load() {
       const [mounted,response]=await Promise.all([
@@ -389,8 +390,8 @@ export default function MapExtra({kiosk_mode=false}) {
   }, [map]);
   
   useEffect(()=>{
-    if(!isNavigating || !venue)return;
     drawRoute(null);
+    if(!isNavigating || !venue){setNavStatus("");return;}
     setNavStatus('Calculating directions…');
     return directions({venue:venue.id,eventId,coords:getUserPosition()},result=>{
       if(!result?.route) {

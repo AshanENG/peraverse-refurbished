@@ -1,5 +1,4 @@
 import { eventsBase } from "../../services";
-import { u } from "framer-motion/client";
 import L from "leaflet";
 import io, { Socket } from "socket.io-client";
 
@@ -70,7 +69,7 @@ function highlightSelectedBuilding(bid) {
     setBuildingAccent(prevBuildingId, "assigned");
   }
   prevBuildingId = bid;
-  setBuildingAccent(bid, "clicked");
+  if (bid) setBuildingAccent(bid, "clicked");
 }
 
 
