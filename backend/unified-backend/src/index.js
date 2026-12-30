@@ -17,6 +17,23 @@ app.use((req, res, next) => {
   next();
 });
 const session = require("./routes/session");
+const navigation=require('../../navigation/store');
+const pool=require('./config/database');
+const admin=session('organizer',true);
+app.get('/api/navigation',admin,async(req,res)=>res.json(await navigation.read(pool)));
+app.put('/api/navigation',admin,async(req,res,next)=>{
+  const db=await pool.connect();
+  try {
+    await db.query('BEGIN');
+    const graph=await navigation.change(db,req.body);
+    await db.query('COMMIT');
+    res.json(graph);
+  } catch(err) {
+    await db.query('ROLLBACK');
+    if ([409,422].includes(err.status)) return res.status(err.status).json({error:err.message});
+    next(err);
+  } finally { db.release(); }
+});
 const buildings = require("./controllers/buildingController");
 app.get("/api/buildings", buildings.getBuildings);
 app.get("/api/buildings/:id", buildings.getBuildingById);
