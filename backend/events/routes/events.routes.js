@@ -26,7 +26,7 @@ router.get("/events/:id", async (req, res) => {
     try {
         const result = await pool.query(`
             SELECT 
-                event_id,
+                event_id, building_id,
                 event_name, (SELECT count(*)::int FROM demo_participation p WHERE p.event_id=events.event_id) AS participants,
                 interested_count,
                 description,

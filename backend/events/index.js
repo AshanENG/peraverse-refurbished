@@ -82,6 +82,15 @@ const http = require('http');
 const {Server} = require('socket.io');
 // const cors = require("cors");
 const bodyParser = require("body-parser");
+const graphStore=require('../navigation/store');
+app.get('/api/venues', async(req,res)=>{
+  const {rows}=await pool.query(`
+    SELECT v.id,v.svg,v.label,v.aliases,v.zone,b.building_name,b.building_id,
+      v.node IS NOT NULL AS routable,
+      ARRAY(SELECT exhibit_name FROM exhibits x WHERE x.building_id=b.building_id) AS exhibits
+    FROM pv_navigation.venues v JOIN buildings b ON b.building_id=v.id ORDER BY v.id`);
+  res.set('Cache-Control','no-store').json(rows);
+});
 const routeFromArbitraryPoint = require("./maps/routing")
 const { searchDatabase } = require('./maps/search');
 const fs = require('fs/promises');
@@ -100,18 +109,30 @@ const HTTP_PORT = process.env.PORT || process.env.BACKEND_MAPS_SERVICE_PORT || 3
 io.on("connection", (socket) => {
   console.log("Client connected:", socket.id);
 
-  // Listen for location updates
-  socket.on("position-update", (data) => {
-    
-    const { coords, node } = data || {};
-    if (!Array.isArray(coords) || coords.length !== 2 || !coords.every(Number.isFinite) ||
-        !Number.isInteger(node) || node < 0 || node >= require('./maps/path.json').nodes.length) {
-      return socket.emit("route-update", null);
+  // The original raw node contract remains for the existing smoke check.
+  // Visitor deep links always use a current server-side venue assignment.
+  socket.on("position-update", async (data, ack) => {
+    const reply=(route,error)=>typeof ack==='function'
+      ? ack({route,error}) : socket.emit('route-update',route);
+    try {
+      const {coords,venue,eventId}=data||{};
+      if (!Array.isArray(coords) || coords.length!==2 || !coords.every(Number.isFinite))
+        return reply(null,'Invalid starting point');
+      const graph=await graphStore.read(pool);
+      let node=data.node;
+      if (venue!==undefined) {
+        node=graph.venues.find(v=>v.id===venue)?.node;
+        if(eventId!=null){
+          const {rows}=await pool.query('SELECT building_id FROM events WHERE event_id=$1',[eventId]);
+          if (rows[0]?.building_id!==venue) return reply(null,'Schedule changed. Reopen the event to confirm the venue.');
+        }
+      }
+      if (!Number.isInteger(node)) return reply(null,'No verified route for this building');
+      const route=routeFromArbitraryPoint(coords,node,graph);
+      reply(route,route?null:'No connected route to this destination');
+    } catch {
+      reply(null,'Navigation unavailable. Check the local database and retry.');
     }
-    const route = routeFromArbitraryPoint(coords, node);
-
-    // Send back response
-    socket.emit("route-update", route);
   });
 
   socket.on("disconnect", () => {
