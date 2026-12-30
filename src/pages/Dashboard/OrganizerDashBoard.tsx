@@ -1,3 +1,4 @@
+import Navigation from './Navigation';
 import Operations from './Operations'
 import { useState } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
@@ -56,6 +57,7 @@ function OrganizerDashBoard({ onLogout }: OrganizerDashBoardProps) {
             <Route index element={<Navigate to="overview" replace />} />
 
             {/* Route Definitions */}
+            <Route path="navigation" element={sessionStorage.getItem("role")==="Admin"?<Navigation/>:<Navigate to="/dashboard/overview" replace/>} />
             <Route path="overview" element={<OverviewPage />} />
             <Route path="heatmaps" element={<Operations key="estimates" view="estimates"/>} />
             <Route path="feedback" element={<Operations key="feedback" view="feedback"/>} />
