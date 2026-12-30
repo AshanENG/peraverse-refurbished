@@ -55,6 +55,8 @@ function getUserPosition() {
 let prevBuildingId = null;
 
 function buildingClick(id) {
+  // Inline SVG handlers fire before Leaflet suppresses the click following a pan.
+  if (map?.dragging?.moved()) return;
   console.log("Building clicked:", id);
   highlightSelectedBuilding(id);
   if (buildingClickListner.length === 0) {
