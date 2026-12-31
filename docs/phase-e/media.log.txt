@@ -1,0 +1,5 @@
+codec_name=h264
+width=1440
+height=900
+duration=35.375000
+nb_frames=824

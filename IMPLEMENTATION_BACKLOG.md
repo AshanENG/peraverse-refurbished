@@ -25,3 +25,28 @@ Priority fallback: if DB unavailable in Codex, evaluate local permitted runtime 
 Verification outcomes must distinguish historical source evidence, user recollection, and new implementation results. In particular the source already has random crowd generation; never claim all new mock behavior was present or production-capable in 2025.
 
 Gate A pending explicit confirmation of baseline and private repository owner/name + permission to reproduce team code. Gate B after isolated startup. Gate C after minimum end-to-end path. Gate D before screenshot capture. Final gate before any publication.
+
+## Active extension · supersedes the pre-execution status above
+
+- G1 filtered CSV/PDF and empty responses. G2 authenticated organizer approval, roles and drilldowns.
+- G3 single event writer and visitor reads. G4 fixed building keys and capacity editing.
+- G5 local visitors, interests, feedback and communications. G6 inspect available prediction logic.
+- G7 replay attendance scenarios through shared storage.
+- H verify permissions, contracts, exports and browser flows. I review layout, safety and reproducibility.
+- J record separate, indexed media, document actual outcomes and package privately.
+
+## Disposition
+
+| Work | Outcome |
+|---|---|
+| G1 | Complete for attendance. Other placeholder report types excluded. |
+| G2 | Approval, revocation, protected reader access and building drilldown verified. |
+| G3 | Schedule CRUD, visitor reads, search and participation verified. |
+| G4 | Fixed identities and editable capacity. Original creation and deletion disabled. |
+| G5 | Local account, recommendations, feedback, text sharing, moderation, votes and notice filters. External and image workflows excluded. |
+| G6 | Component EMA calculation recovered and tested with synthetic samples. Field accuracy unknown. |
+| G7 | Six deterministic scenarios and reset verified. |
+| H and I | [Test groups and remaining qualifications](docs/TEST-REPORT.md). |
+| J | [Private asset inventory](docs/SHOWCASE-ASSET-INDEX.md) and [handoff](FINAL_HANDOFF.md). |
+
+No new work queued. Revisit only with explicit scope approval.

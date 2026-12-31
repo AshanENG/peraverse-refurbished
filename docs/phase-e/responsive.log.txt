@@ -1,0 +1,8 @@
+Width checks passed http://localhost:5173/
+Width checks passed http://localhost:5173/events
+Width checks passed http://localhost:5173/events/1
+Visitor menu, retry, search reset and Back passed
+Width checks passed http://localhost:5173/map
+Width checks passed http://localhost:5173/crowd-management
+Width checks passed http://localhost:5173/dashboard/overview
+Organizer retry and drawer passed

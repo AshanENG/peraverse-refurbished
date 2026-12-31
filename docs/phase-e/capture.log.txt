@@ -1,0 +1,14 @@
+Chromium 156.0.8078.79 1440 900 UTC
+normal { buildings: '34', occupancy: '831' }
+Captured overview-normal http://localhost:5173/dashboard/overview
+Captured home http://localhost:5173/
+Captured events http://localhost:5173/events
+Captured details http://localhost:5173/events/1
+Captured map-search http://localhost:5173/map
+Captured map-route http://localhost:5173/map
+Captured crowd-normal http://localhost:5173/crowd-management
+peak { buildings: '34', occupancy: '2595' }
+Captured crowd-peak http://localhost:5173/crowd-management
+Captured overview-peak http://localhost:5173/dashboard/overview
+normal { buildings: '34', occupancy: '831' }
+Restored B13 to 62 frames 80 errors []

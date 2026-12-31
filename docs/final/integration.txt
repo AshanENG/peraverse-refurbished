@@ -1,0 +1,29 @@
+reset { buildings: '34', occupancy: '831' }
+PASS H01 Admin login, denial and protected administrator
+PASS H02 Registration, approval, reader permissions, revocation and removal
+PASS H03 Single event writer, validation, creation, move and deletion visible on 3036
+PASS H04 Capacity guard, propagation and rollback
+PASS H05 Visitor account isolation, preferences and idempotent interest totals
+PASS H06 Feedback updates and local bulletin lifecycle
+PASS H07 Empty report and invalid filters
+normal { buildings: '34', occupancy: '831' }
+PASS H08 normal B13 62 active / 66 visits, CSV, PDF, history, EMA for all buildings
+peak { buildings: '34', occupancy: '2595' }
+PASS H09 peak B13 182 active / 186 visits, CSV, PDF, history, EMA for all buildings
+crowded { buildings: '34', occupancy: '951' }
+PASS H10 crowded B13 182 active / 186 visits, CSV, PDF, history, EMA for all buildings
+arrivals { buildings: '34', occupancy: '841' }
+PASS H11 arrivals B13 72 active / 76 visits, CSV, PDF, history, EMA for all buildings
+departures { buildings: '34', occupancy: '831' }
+PASS H12 departures B13 62 active / 76 visits, CSV, PDF, history, EMA for all buildings
+participation { buildings: '34', occupancy: '831' }
+PASS H13 participation B13 62 active / 66 visits, CSV, PDF, history, EMA for all buildings
+reset { buildings: '34', occupancy: '831' }
+PASS H14 Reset clears accounts, active sessions and simulated participation
+B20 route coordinates 18
+normal { buildings: '34', occupancy: '831' }
+B13 heatmap, history, dashboard 62
+peak { buildings: '34', occupancy: '2595' }
+B13 heatmap, history, dashboard 182
+normal { buildings: '34', occupancy: '831' }
+B13 heatmap, history, dashboard 62

@@ -1,0 +1,29 @@
+
+> my-react-app@1.0.0 build
+> tsc -b && vite build
+
+vite v7.1.5 building for production...
+transforming...
+✓ 2320 modules transformed.
+[plugin vite:reporter]
+(!) /workspace/peraverse-refurbished/src/pages/Maps/buildingData.js is dynamically imported by /workspace/peraverse-refurbished/src/pages/Maps/buildingApi.js, /workspace/peraverse-refurbished/src/pages/Maps/buildingApi.js but also statically imported by /workspace/peraverse-refurbished/src/pages/Maps/MapExtra.jsx, /workspace/peraverse-refurbished/src/pages/Maps/buildingApi.js, dynamic import will not move module into another chunk.
+
+rendering chunks...
+computing gzip size...
+dist/index.html                                                                                  0.52 kB │ gzip:   0.31 kB
+dist/assets/Engex-Bm1DTkYx.jpg                                                                  66.47 kB
+dist/assets/peracom-ClJTvKRN.png                                                               158.71 kB
+dist/assets/Faculty75Lightened-scaled-DwdgwfPS.jpeg                                            291.10 kB
+dist/assets/B-min-scaled-Be3OecYk.jpg                                                          428.70 kB
+dist/assets/university-of-peradeniya-logo-png_seeklogo-480462-removebg-preview-Dijy8Ugs.png    434.27 kB
+dist/assets/FOEdroneView-scaled-CVbgCMfD.jpg                                                   852.91 kB
+dist/assets/background_image-WIYWjtli.jpg                                                    3,726.55 kB
+dist/assets/intro-CFBkE3o8.mp4                                                               4,574.80 kB
+dist/assets/index-Bo63rPd8.css                                                                 150.70 kB │ gzip:  27.47 kB
+dist/assets/index-kDBJPO34.js                                                                1,150.32 kB │ gzip: 346.26 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 16.99s
