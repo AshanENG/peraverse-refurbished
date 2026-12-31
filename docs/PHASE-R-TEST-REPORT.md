@@ -27,7 +27,7 @@ Two isolated V8 groups passed, 59 successful cases and zero failed cases. The fi
 | M05 | Review captures, frame continuity, readability and absence of sensitive data | Clean clips and manifest | No captures | NOT TESTED |
 
 ## Reproduction
-Use the [handoff](../PHASE-R-HANDOFF.md) first. Run from repository root, sequentially. Use a separate disposable database with no other writers. The live and prior suites reset synthetic records. Start with seed graph and record the revision. Failure mid-test can leave edits behind. Inspect the current revision before any rollback. The browser harness checks only selected outcomes. Manually complete M01–05. Python requires enabled assertions, Playwright, its video encoder, Chromium, pdftotext and for media FFmpeg with ffprobe.
+Use the [handoff](history/PHASE-R-HANDOFF.md) first. Run from repository root, sequentially. Use a separate disposable database with no other writers. The live and prior suites reset synthetic records. Start with seed graph and record the revision. Failure mid-test can leave edits behind. Inspect the current revision before any rollback. The browser harness checks only selected outcomes. Manually complete M01–05. Python requires enabled assertions, Playwright, its video encoder, Chromium, pdftotext and for media FFmpeg with ffprobe.
 
 ```sh
 node scripts/phase-r-core.mjs

@@ -8,7 +8,7 @@ The University of Peradeniya's [CO227 integration project](https://projects.ce.p
 
 The surviving source gives two views of the system. The September snapshot has a reverse proxy and separate services. The later archive has two main Express hosts. October changes to [visit data](https://github.com/Thisen2002/2yp_experiment/pull/2), [search and event details](https://github.com/Thisen2002/2yp_experiment/pull/4) and [service organization](https://github.com/Thisen2002/2yp_experiment/pull/6) occurred after the exhibition. Neither snapshot proves which version ran during EngEx. The team member recalls cloud deployment, but the provider and topology are unconfirmed.
 
-[Architecture diagrams and team credits](ARCHITECTURE-2025.md) · [Technical audit](../TECHNICAL_AUDIT.md)
+[Architecture diagrams and team credits](ARCHITECTURE-2025.md) · [Technical audit](history/TECHNICAL_AUDIT.md)
 
 ## What the 2026 restoration exposed
 

@@ -1,6 +1,6 @@
-# Private restoration baseline
+# Sources, attribution and permissions
 
-Gate A approved for private restoration in AshanENG/peraverse-refurbished. No redistribution or public asset clearance assumed.
+The repository owner confirms team permission to share the integrated project source and associated assets. That confirmation does not grant downstream users a blanket license. Retain attribution and check the applicable terms for dependencies, institutional marks and third-party media before reuse.
 
 * [November 18 university main snapshot](https://github.com/cepdnaclk/e21-CO227-Peraverse-integration/tree/a8cd9637c5c15d768e2dcaa5d43fcee869d9a16e) verified by detached shallow fetch. Only working files imported. Original history remains separate.
 * [September 21 reference](https://github.com/Thisen2002/final_code/tree/029acecedda8f6e81888a896a6fe1183c55367c9) documents the earlier gateway and separate services. Neither snapshot establishes the deployed version. See TECHNICAL_AUDIT.md for the October comparison.
@@ -14,4 +14,4 @@ The starting point is the private backup 99ac1d2. The original university source
 
 The restoration implements the documented recurrence independently in demoEstimate.js. It takes the mean of the first 12 samples, updates the level by 2/13 of each new residual, adds 0.25 times the last change and rounds to a nonnegative integer. The referenced class sets its initialized flag after replay, so the first update can overwrite the seed. This implementation retains the seed as described in the comments. Five-minute sampling, synthetic logs, local presentation and the arithmetic tests are restoration decisions. The two versions are not claimed to be numerically identical. No historical model weights, production logs or empirical accuracy claims are involved.
 
-G–J adds a local account and publishing adapter, approval rules, streaming attendance reports, simulation cases, tests and media. The code and campus artwork still require permission review before redistribution. Test addresses ending in example.invalid and demo-only passwords are intentional fixtures.
+G–J adds a local account and publishing adapter, approval rules, streaming attendance reports, simulation cases, tests and media. See the permissions note above. Test addresses ending in example.invalid and demo-only passwords are intentional fixtures.

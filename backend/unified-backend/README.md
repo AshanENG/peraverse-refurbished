@@ -1,3 +1,5 @@
+> **Historical component guide.** For the restored app, use the [local setup guide](../../docs/DEPLOYMENT-GUIDE.md). Keep external services disabled.
+
 # Unified Organizer Dashboard Backend
 
 A consolidated Node.js Express backend that combines all microservices into a single application.
