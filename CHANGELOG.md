@@ -23,3 +23,7 @@ See the [restoration record](docs/RESTORATION-2026.md) and [A–F report](docs/h
 - Ran the restored application with fresh disposable PostgreSQL, verified role restrictions, route geometry, edited assignments, rollback and application restart.
 - Corrected graph overlay order, search-field clearance and unintended venue selection when a pan ends on an SVG building.
 - Added live regression probes, silent walkthroughs, media checksums and the [private engineering handoff](PHASE-R2-HANDOFF.md).
+
+## 2026-12-31 · Exhibition hosting records
+
+- Added a [team member’s account of departmental hosting](docs/ARCHITECTURE-2025.md) and clarified which [deployment details remain unverified](docs/INTEGRATION-CASE-STUDY.md).
