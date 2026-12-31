@@ -220,25 +220,9 @@ const Dashboard = ({kiosk_mode}) => {
     setSelectedPoint(point);
     setSearchQuery(item.name);
     
-    // Highlight the building and show bottom sheet
-    if (item.svgBuildingId) {
-      // Use highlightBuilding from Map component via window object
-      highlightSelectedBuilding(item.svgBuildingId);
-    }
-    
-    // Show building info in bottom sheet (MapExtra component)
-    // Add a small delay to ensure MapExtra component is fully loaded
-    setTimeout(() => {
-      if (window.showBuildingInfo) {
-        console.log('Calling window.showBuildingInfo with:', item.svgBuildingId || item.buildingId, item.name);
-        window.showBuildingInfo(item.svgBuildingId || item.buildingId, item.name);
-      } else {
-        console.warn('window.showBuildingInfo not available yet');
-      }
-    }, 100);
-    
-    centerOnPoint(point);
-    
+    if (item.svgBuildingId) window.showBuildingInfo?.(item.svgBuildingId);
+    else centerOnPoint(point);
+
     // If this is a building selection, fetch and show related items from the same building
     if (item.type === 'building' && item.buildingId) {
       fetchBuildingRelatedItems(item.buildingId, item.name);
@@ -268,20 +252,7 @@ const Dashboard = ({kiosk_mode}) => {
     setSelectedPoint(point);
     setSearchQuery(bookmark.name);
     
-    // Highlight building on map if available
-    if (bookmark.svgBuildingId && window.highlightBuilding) {
-      window.highlightBuilding(bookmark.svgBuildingId);
-    }
-    
-    // Show building info if available
-    // Add a small delay to ensure MapExtra component is fully loaded
-    setTimeout(() => {
-      if (window.showBuildingInfo) {
-        window.showBuildingInfo(bookmark.id, bookmark.name);
-      } else {
-        console.warn('window.showBuildingInfo not available yet');
-      }
-    }, 100);
+    window.showBuildingInfo?.(bookmark.svgBuildingId || bookmark.buildingId);
   };
 
   const toggleCategory = (cat) => {

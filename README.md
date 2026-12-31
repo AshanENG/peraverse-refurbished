@@ -1,5 +1,7 @@
 # PeraVerse — Smart Exhibition Management & Crowd Balancing System
 
+> [Phase R handoff](PHASE-R-HANDOFF.md) · **Partial**. Event links, persisted navigation and admin tools are implemented on the private branch. Only isolated graph and resolver checks ran. Use Phase J for validated footage. Live regression, restart and capture remain open.
+
 University of Peradeniya · CO227 E21 · EngEx 2025 · **Private restoration for review**
 
 A visitor searches for a robotics exhibit and follows a route to Computer Engineering. An organizer checks occupancy at Drawing Office 2. The two views depend on work from several component teams. This project shows how the integration team connected those systems and how the web experience was recovered locally in 2026.

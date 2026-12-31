@@ -50,3 +50,7 @@ Gate A pending explicit confirmation of baseline and private repository owner/na
 | J | [Private asset inventory](docs/SHOWCASE-ASSET-INDEX.md) and [handoff](FINAL_HANDOFF.md). |
 
 No new work queued. Revisit only with explicit scope approval.
+
+## Phase R verification status
+
+[Phase R handoff](PHASE-R-HANDOFF.md) · **Partial**. Event links, persisted navigation and admin tools are implemented on the private branch. Only isolated graph and resolver checks ran. Use Phase J for validated footage. Live regression, restart and capture remain open.

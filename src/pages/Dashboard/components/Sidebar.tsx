@@ -3,7 +3,7 @@ import { NavLink } from 'react-router-dom';
 import { BarChart3, Map as HeatMap, MessageSquare, Download, Building2, X, Menu, Calendar, Bell } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
-type Section = 'overview' | 'heatmaps' | 'feedback' | 'export' | 'buildings' | 'organizers' | 'events' | 'notifications' | 'memories';  // Added 'organizers', 'events', 'notifications'
+type Section = 'navigation' | 'overview' | 'heatmaps' | 'feedback' | 'export' | 'buildings' | 'organizers' | 'events' | 'notifications' | 'memories';  // Added 'organizers', 'events', 'notifications'
 
 interface SidebarProps {
   isOpen: boolean;
@@ -12,6 +12,7 @@ interface SidebarProps {
 
 const navigationItems: Array<{ id: Section; label: string; icon: LucideIcon; path: string }> = [
   { id: 'overview', label: 'Overview', icon: BarChart3, path: '/dashboard/overview' },
+  { id: 'navigation', label: 'Navigation Management', icon: HeatMap, path: '/dashboard/navigation' },
   { id: 'heatmaps', label: 'Heatmaps', icon: HeatMap, path: '/dashboard/heatmaps' },
   { id: 'feedback', label: 'Feedback', icon: MessageSquare, path: '/dashboard/feedback' },
   { id: 'export', label: 'Export', icon: Download, path: '/dashboard/export' },
@@ -74,7 +75,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onToggle }) => {
               <h3 className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Navigation</h3>
             </div>
             <ul className="space-y-2">
-              {navigationItems.filter(item=>item.id!=="organizers"||sessionStorage.getItem("role")==="Admin").map((item) => {
+              {navigationItems.filter(item=>!["organizers","navigation"].includes(item.id)||sessionStorage.getItem("role")==="Admin").map((item) => {
                 const Icon = item.icon;
                 return (
                   <li key={item.id}>

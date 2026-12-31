@@ -6,7 +6,9 @@ const { Client } = load('pg');
 const config = load('dotenv').parse(fs.readFileSync(path.join(__dirname, '../backend/unified-backend/.env')));
 const sql = name => fs.readFileSync(path.join(__dirname, name + '.sql'), 'utf8');
 const action = process.argv[2];
-if (!['reset', 'normal', 'peak', 'crowded', 'arrivals', 'departures', 'participation'].includes(action)) throw Error('Unknown scenario');
+const graph=require('../backend/navigation/store');
+const commands=['graph-init','graph-reset','graph-restore','graph-check','graph-backup'];
+if (![...commands,'reset', 'normal', 'peak', 'crowded', 'arrivals', 'departures', 'participation'].includes(action)) throw Error('Unknown scenario');
 if (config.DB_HOST !== '127.0.0.1' || config.DB_NAME !== 'peraverse_demo' ||
     config.DB_USER !== 'pv_demo' || !config.DB_PASSWORD) throw Error('Expected isolated demo settings');
 const db = new Client({ host: config.DB_HOST, port: config.DB_PORT, user: config.DB_USER,
@@ -17,7 +19,19 @@ async function run() {
   try {
     await db.query('BEGIN');
     await db.query('SET LOCAL search_path = pv_synthetic');
+    if (commands.includes(action)) {
+      const data=['graph-check','graph-backup'].includes(action) ? await graph.read(db)
+        : await graph.change(db,{type:action,revision:process.argv[3]},true);
+      if (action==='graph-backup') {
+        fs.writeFileSync('navigation-'+data.version+'.local', JSON.stringify(data,null,2),{flag:'wx',mode:0o600});
+      }
+      console.log({revision:data.version,nodes:data.nodes.length,edges:data.edges.length,
+        ...require('../backend/navigation/model').validate(data)});
+      await db.query('COMMIT');
+      return;
+    }
     if (action === 'reset') {
+      await graph.change(db,{type:'graph-init'},true);
       await db.query('DROP SCHEMA IF EXISTS pv_synthetic CASCADE; CREATE SCHEMA pv_synthetic');
       await db.query(sql('schema'));
       const hash = await load('bcrypt').hash('DemoOnly-227', 10);

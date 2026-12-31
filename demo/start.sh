@@ -2,6 +2,7 @@
 set -eu
 cd "$(dirname "$0")/.."
 export TZ=UTC
+node demo/run.cjs graph-init
 pids=()
 cleanup() {
   for pid in "${pids[@]}"; do kill "$pid" 2>/dev/null || true; done

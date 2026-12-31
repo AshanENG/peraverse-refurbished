@@ -1,10 +1,43 @@
 import { eventsBase } from "../../services";
-import { u } from "framer-motion/client";
 import L from "leaflet";
 import io, { Socket } from "socket.io-client";
-import mapping from "./mappings.json";
 
-let map, socket, routeLayer;
+
+let map, socket, routeLayer, svgReady;
+export function whenReady() {return svgReady}
+export function disposeMap() {
+  socket?.disconnect();
+  map?.remove();
+  map=null;
+  userMarker=null;
+  prevBuildingId=null;
+}
+export function reveal(svg) {
+  const element=map?.getContainer().querySelector('#'+svg);
+  if (!element) throw Error('This venue has no matching map outline.');
+  highlightSelectedBuilding(svg);
+  const box=element.getBoundingClientRect();
+  const rect=map.getContainer().getBoundingClientRect();
+  const point=map.containerPointToLatLng([box.left+box.width/2-rect.left,box.top+box.height/2-rect.top]);
+  map.setView(point,19,{animate:false});
+  map.panBy([0,Math.round(map.getSize().y*.09)],{animate:false});
+}
+export function directions(payload,done) {
+  const client=socket;
+  let active=true;
+  function send(){
+    client.timeout(8000).emit('position-update',payload,(err,result)=>{
+      if(active) clearTimeout(timer);
+      if(active) done(err?{error:'Route request timed out.'}:result);
+    });
+  }
+  const timer=setTimeout(()=>{
+    if(active){active=false; client.off('connect',send); done({error:'Local routing server unavailable.'});}
+  },12000);
+  if(client.connected)send();
+  else {client.once('connect',send);client.connect();}
+  return ()=>{active=false;clearTimeout(timer);client.off('connect',send)};
+}
 const API = eventsBase;
 
 let userPosition;
@@ -36,7 +69,7 @@ function highlightSelectedBuilding(bid) {
     setBuildingAccent(prevBuildingId, "assigned");
   }
   prevBuildingId = bid;
-  setBuildingAccent(bid, "clicked");
+  if (bid) setBuildingAccent(bid, "clicked");
 }
 
 
@@ -58,6 +91,7 @@ function initMap(map_div) {
 
   map = L.map(map_div, {
     maxZoom: 22,
+    zoomSnap: 0.25, zoomDelta: 0.5, wheelPxPerZoomLevel: 100,
     minZoom: 17,
     maxBounds: mapB,
     maxBoundsViscosity: 1.0,
@@ -74,12 +108,15 @@ function initMap(map_div) {
 
 
   // Load SVG overlay
-  fetch(`${API}/map`)
-    .then(res => res.text())
+  const instance=map;
+  svgReady=fetch(`${API}/map`,{signal:AbortSignal.timeout(10000)})
+    .then(res => {if(!res.ok) throw Error('Map unavailable');return res.text()})
     .then(svgText => {
+      if(instance!==map)return false;
       const parser = new DOMParser();
       const svgDoc = parser.parseFromString(svgText, "image/svg+xml");
       const svgElement = svgDoc.documentElement;
+      if(svgElement.localName!=="svg")throw Error("Invalid map");
       L.svgOverlay(svgElement, bounds).addTo(map);
       // fitBounds can fire zoomend before the asynchronous SVG has arrived.
       function updateLabels() {
@@ -96,9 +133,10 @@ function initMap(map_div) {
       }
       updateLabels();
       map.on('zoomend', updateLabels);
+      return true;
     
     })
-    .catch(err => console.error('Error loading SVG:', err));
+    .catch(()=>false);
 
   map.fitBounds(mapB);
 
@@ -106,9 +144,7 @@ function initMap(map_div) {
 
 }
 
-function buildingToNode(id) {
-  return mapping.svg_to_node[id];
-}
+
 
 
 function drawRoute(result) {
@@ -121,7 +157,7 @@ function drawRoute(result) {
   L.circleMarker(result.routeCoords.at(-1), { radius: 7, color: '#254E6A', pane })
     .addTo(routeLayer).bindTooltip('end');
   map.invalidateSize();
-  focus(result.snappedAt);
+  map.fitBounds(result.routeCoords,{paddingTopLeft:[32,165],paddingBottomRight:[36,88],maxZoom:20,animate:false});
 }
 
 let userMarker = null;
@@ -166,7 +202,7 @@ function setBuildingAccent(buildingId ,accent) {
       console.warn(`Unknown accent type: ${accent}`);
       return;
   }
-  const building = document.querySelector(`#${buildingId}`);
+  const building = /^b[0-9]+[A-Z]?$/.test(buildingId) && document.getElementById(buildingId);
 if (building) {
   building.classList.remove("st1", "st13", "st0"); // remove previous accent classes
   building.classList.add(cls);
@@ -207,10 +243,8 @@ function addGpsListner(listener) {
 }
 
 function removeGpsListner(listener) {
-  const index = buildingClickListner.indexOf(listener);
-  if (index !== -1) {
-    buildingClickListner.splice(index, 1);
-  }
+  const index=gpsListners.indexOf(listener);
+  if(index!==-1)gpsListners.splice(index,1);
 }
 
 let watchId;
@@ -270,7 +304,7 @@ export {
   initMap, 
   setUserPosition, 
   getUserPosition, 
-  buildingToNode, 
+
   drawRoute, 
   addBuildingClickListner, 
   addGpsListner, 

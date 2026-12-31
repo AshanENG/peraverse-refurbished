@@ -1,5 +1,7 @@
 # PeraVerse · Final private handoff
 
+> [Phase R handoff](PHASE-R-HANDOFF.md) · **Partial**. Event links, persisted navigation and admin tools are implemented on the private branch. Only isolated graph and resolver checks ran. Use Phase J for validated footage. Live regression, restart and capture remain open.
+
 **28 December 2026 · Technical implementation stopped after Phase J**
 
 The integrated web demonstration is ready for a private rehearsal. It runs the restored November frontend and two backend hosts with a dedicated synthetic database. The earlier minimum showcase now includes authenticated administration, visitor accounts, event editing, consistent attendance reporting, moderated community content, a documented crowd estimate and six repeatable scenarios. No public release, university modification or merge was made.

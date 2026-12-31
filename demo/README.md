@@ -16,7 +16,7 @@ bash demo/start.sh
 
 ## Demonstrate
 
-1. From Events open Campus Robotics. On the Map search robotics, choose Computer Engineering and select Navigate. The starting position is simulated. The original route ends at node 92.
+1. From Events open Campus Robotics. On the Phase R branch try Navigate, then confirm directions on the selected sheet. For the original manual flow, on the Map search robotics, choose Computer Engineering and select Navigate. The starting position is simulated. The original route ends at node 92.
 2. Select Drawing Office 2 in Crowd Management. Compare the current noon snapshot to its history and the experimental 12:15 estimate. Use /dashboard/overview to see check-ins and visits. The administrator can approve synthetic organizers. Approved readers cannot modify management records.
 3. In a separate terminal run one scenario. Wait a polling cycle on the crowd screen and use Get Data on the dashboard. Select Attendance details to review the same building ID and download CSV or PDF. Refresh the preview after changing traffic. The reports query live data at download time.
 4. Create a visitor at /auth, save Technology, open Recommended Events and mark interest. Rate an event. Submit a fictional text memory. Sign in as the organizer and approve it before checking the public board. Notifications remain inside this application.
@@ -45,3 +45,6 @@ python scripts/showcase.py
 ```
 
 For a fresh recording, set CAPTURE=1 and OUT to a new empty destination path that does not yet exist, for example `OUT=/tmp/peraverse-review CAPTURE=1 python scripts/showcase.py`. Do not rerun prior phase capture scripts over their checked-in galleries. [Test results](../docs/TEST-REPORT.md)
+
+
+Phase R startup initializes the separate navigation schema. See [backup, rollback and graph reset](../docs/NAVIGATION-ARCHITECTURE.md). Always use a disposable local database. Live verification is pending.
