@@ -1,4 +1,7 @@
 # Ravindu Ashan contribution audit
+
+> **R2 update · 30 December 2026** — [Live validation and handoff](../PHASE-R2-HANDOFF.md) · [Walkthroughs and screenshots](../docs/PHASE-R2-ASSET-INDEX.md). Earlier results below retain their original scope and status.
+
 Private engineering review · Phase R partial
 
 ## Evidence boundary

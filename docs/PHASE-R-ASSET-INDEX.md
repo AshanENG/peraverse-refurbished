@@ -1,4 +1,7 @@
 # Phase R asset register
+
+> **R2 update · 30 December 2026** — [Live validation and handoff](../PHASE-R2-HANDOFF.md) · [Walkthroughs and screenshots](../docs/PHASE-R2-ASSET-INDEX.md). Earlier results below retain their original scope and status.
+
 Zero new screenshots and zero new recordings. No Phase R media checksums exist. The failed executor prevented browser capture and playback inspection. [Phase J evidence](SHOWCASE-ASSET-INDEX.md) stays separate. Its manual search sequence does not demonstrate direct event navigation.
 
 ## Available

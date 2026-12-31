@@ -1,5 +1,8 @@
 # PeraVerse · Final private handoff
 
+> **R2 update · 30 December 2026** — [Live validation and handoff](PHASE-R2-HANDOFF.md) · [Walkthroughs and screenshots](docs/PHASE-R2-ASSET-INDEX.md). Earlier results below retain their original scope and status.
+
+
 > [Phase R handoff](PHASE-R-HANDOFF.md) · **Partial**. Event links, persisted navigation and admin tools are implemented on the private branch. Only isolated graph and resolver checks ran. Use Phase J for validated footage. Live regression, restart and capture remain open.
 
 **28 December 2026 · Technical implementation stopped after Phase J**

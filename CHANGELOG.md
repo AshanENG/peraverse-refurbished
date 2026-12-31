@@ -18,3 +18,8 @@ See the [restoration record](docs/RESTORATION-2026.md) and [A–F report](PROGRE
 ## Phase R verification status
 
 [Phase R handoff](PHASE-R-HANDOFF.md) · **Partial**. Event links, persisted navigation and admin tools are implemented on the private branch. Only isolated graph and resolver checks ran. Use Phase J for validated footage. Live regression, restart and capture remain open.
+
+## 2026-12-30 · Phase R2
+- Ran the restored application with fresh disposable PostgreSQL, verified role restrictions, route geometry, edited assignments, rollback and application restart.
+- Corrected graph overlay order, search-field clearance and unintended venue selection when a pan ends on an SVG building.
+- Added live regression probes, silent walkthroughs, media checksums and the [private engineering handoff](PHASE-R2-HANDOFF.md).

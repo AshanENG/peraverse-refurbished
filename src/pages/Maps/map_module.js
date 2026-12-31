@@ -55,6 +55,8 @@ function getUserPosition() {
 let prevBuildingId = null;
 
 function buildingClick(id) {
+  // Inline SVG handlers fire before Leaflet suppresses the click following a pan.
+  if (map?.dragging?.moved()) return;
   console.log("Building clicked:", id);
   highlightSelectedBuilding(id);
   if (buildingClickListner.length === 0) {
@@ -157,7 +159,11 @@ function drawRoute(result) {
   L.circleMarker(result.routeCoords.at(-1), { radius: 7, color: '#254E6A', pane })
     .addTo(routeLayer).bindTooltip('end');
   map.invalidateSize();
-  map.fitBounds(result.routeCoords,{paddingTopLeft:[32,165],paddingBottomRight:[36,88],maxZoom:20,animate:false});
+  // The floating search field overlaps the fixed map, especially on narrow screens.
+  const field = [...document.querySelectorAll('.map-search-input')].find(el=>el.getClientRects().length);
+  const bottom = field?.getBoundingClientRect().bottom ?? 0;
+  const top = Math.max(165, Math.ceil(bottom - map.getContainer().getBoundingClientRect().top) + 32);
+  map.fitBounds(result.routeCoords,{paddingTopLeft:[32,top],paddingBottomRight:[36,88],maxZoom:20,animate:false});
 }
 
 let userMarker = null;

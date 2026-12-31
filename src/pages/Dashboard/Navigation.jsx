@@ -27,7 +27,10 @@ function Campus({graph,selected,choose,point,setPoint,visible,line,edge,chooseEd
       if(abort.signal.aborted)return;
       const svg=new DOMParser().parseFromString(source,'image/svg+xml').documentElement;
       if(svg.localName!=='svg')throw Error();
-      L.svgOverlay(svg,bounds,{opacity:.72}).addTo(m);
+      const background=m.createPane('campus-background');
+      background.style.zIndex='350';
+      background.style.pointerEvents='none';
+      L.svgOverlay(svg,bounds,{opacity:.72,pane:'campus-background'}).addTo(m);
     }).catch(()=>{if(!abort.signal.aborted)warn('Campus overlay unavailable. Check 3036 and reload.')});
     m.on('click',e=>setPoint(round(e.latlng)));
     const pin=L.marker(origin,{draggable:true,title:'Inspection point',icon:L.divIcon({
