@@ -44,7 +44,9 @@ Keep an agreed example for each shared record, name the owner of each write, and
 
 **Verified sources.** The integration group connected components from other teams. The [component register](ARCHITECTURE-2025.md) identifies the map, event discovery, heatmap, predictive analysis, organizer, notification, registration and hardware projects. The September and November snapshots have different service layouts. React and Vite, Node and Express, Socket.IO, PostgreSQL and Supabase clients coexist with separately developed tracking projects. The audit also identifies FastAPI camera-counting code outside the web baseline.
 
-**Recollection.** Ravindu Ashan contributed to frontend and backend integration. He recalls agreeing on interfaces with component teams, then dealing with API, ports and deployment issues late in integration. A cloud deployment is recalled. The provider and exact revision remain unverified.
+**Recollection.** Ravindu Ashan contributed to frontend and backend integration. He recalls agreeing on interfaces with component teams, then dealing with API, ports and deployment issues late in integration. He recalls cloud hosting, but the provider and exact revision remain unverified.
+
+In his [LinkedIn Projects entry](https://lk.linkedin.com/in/fikry-nuhuman), Fikry Nuhuman describes administering a departmental server over SSH and using shared environment settings to reduce port conflicts. His account supports departmental hosting for at least one server. It does not identify where every service ran or establish the exact exhibition configuration.
 
 **Inference.** A proxy target of 5500 and a 5000 gateway default suggest that deployment needed an override. The discrepancy alone cannot establish an outage or which team configured it. Likewise, several SQL shapes establish different expectations, without identifying the production database count.
 

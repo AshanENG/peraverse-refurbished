@@ -1,6 +1,8 @@
 # Architecture evidence and credits
 
-These diagrams trace checked-in dependencies. An arrow indicates a call or data dependency. Runtime overrides, physical hosts and production deployment remain unverified.
+These diagrams trace checked-in dependencies. An arrow indicates a call or data dependency. The source alone cannot establish runtime overrides or the production topology.
+
+In his [LinkedIn Projects entry](https://lk.linkedin.com/in/fikry-nuhuman), Fikry Nuhuman describes administering a departmental server over SSH and using shared environment settings to reduce port conflicts. His account supports departmental hosting for at least one server. It does not identify where every service ran or establish the exact exhibition configuration.
 
 ## September 21, 2025 — pre-exhibition reference
 
