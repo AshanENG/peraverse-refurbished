@@ -51,4 +51,4 @@ node demo/run.cjs graph-check
 node demo/run.cjs graph-backup
 ```
 
-Record revision N. Backup writes an exclusive navigation-N.local file in the working directory. Keep it private. To roll back with the same database use `node demo/run.cjs graph-restore N` with that integer. This appends a new revision from the database snapshot. There is no file import command. Back up the database separately before destroying it. Only use `node demo/run.cjs graph-reset` to deliberately reseed the graph. Normal, peak and synthetic account reset are separate. See [handoff](../PHASE-R-HANDOFF.md).
+Record revision N. Backup writes an exclusive navigation-N.local file in the working directory. Keep it private. To roll back with the same database use `node demo/run.cjs graph-restore N` with that integer. This appends a new revision from the database snapshot. There is no file import command. Back up the database separately before destroying it. Only use `node demo/run.cjs graph-reset` to deliberately reseed the graph. Normal, peak and synthetic account reset are separate. See [handoff](history/PHASE-R-HANDOFF.md).

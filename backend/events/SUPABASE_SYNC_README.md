@@ -1,3 +1,5 @@
+> **Historical component guide.** For the restored app, use the [local setup guide](../../docs/DEPLOYMENT-GUIDE.md). Keep external services disabled.
+
 # 🔄 Supabase Sync System for Heatmap Data
 
 This system provides bidirectional synchronization between your local PostgreSQL database and Supabase, with special handling for database recreation scenarios.

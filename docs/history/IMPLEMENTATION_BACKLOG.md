@@ -46,8 +46,8 @@ Gate A pending explicit confirmation of baseline and private repository owner/na
 | G5 | Local account, recommendations, feedback, text sharing, moderation, votes and notice filters. External and image workflows excluded. |
 | G6 | Component EMA calculation recovered and tested with synthetic samples. Field accuracy unknown. |
 | G7 | Six deterministic scenarios and reset verified. |
-| H and I | [Test groups and remaining qualifications](docs/TEST-REPORT.md). |
-| J | [Private asset inventory](docs/SHOWCASE-ASSET-INDEX.md) and [handoff](FINAL_HANDOFF.md). |
+| H and I | [Test groups and remaining qualifications](../TEST-REPORT.md). |
+| J | [Private asset inventory](../SHOWCASE-ASSET-INDEX.md) and [handoff](FINAL_HANDOFF.md). |
 
 No new work queued. Revisit only with explicit scope approval.
 

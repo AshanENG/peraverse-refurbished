@@ -13,10 +13,10 @@ The minimum local showcase works. The app uses the original frontend and both No
 | Phase | Estimate | Evidence and qualification |
 |---|---:|---|
 | A · Historical audit | 100% | Three pinned revisions, dependency matrix, route inventory and I01–I10 in the technical audit. No proof of the precise exhibition deployment. |
-| B · Isolated execution | 100% | B01–03. Sanitized baseline, lockfile installs, isolated startups, [failure log](docs/TEST-REPORT.md) and five initial captures. The task included recording failures. |
-| C · Essential integration | 95% | C01–05. Reset, independent APIs, login, events, routing and shared occupancy work. [Scenario](demo/README.md) and [checks](docs/phase-e/api.log.txt) demonstrate the priority path. Secondary interfaces remain partial. |
-| D · Scoped UI repairs | 100% | D01. Gate D approved. [Review evidence](docs/gate-d/) and responsive checks cover priority screens. No comprehensive accessibility certification. |
-| E · Verification and evidence | 100% | E01–02. [Test record](docs/phase-e/) and [nine captures plus video](showcase/phase-e/). Verification completed with two failed export endpoints. |
+| B · Isolated execution | 100% | B01–03. Sanitized baseline, lockfile installs, isolated startups, [failure log](../TEST-REPORT.md) and five initial captures. The task included recording failures. |
+| C · Essential integration | 95% | C01–05. Reset, independent APIs, login, events, routing and shared occupancy work. [Scenario](../../demo/README.md) and [checks](../phase-e/api.log.txt) demonstrate the priority path. Secondary interfaces remain partial. |
+| D · Scoped UI repairs | 100% | D01. Gate D approved. [Review evidence](../gate-d) and responsive checks cover priority screens. No comprehensive accessibility certification. |
+| E · Verification and evidence | 100% | E01–02. [Test record](../phase-e) and [nine captures plus video](../../showcase/phase-e). Verification completed with two failed export endpoints. |
 | F · Documentation and delivery | 90% | F01 delivered. F02 media and private drafts exist. Final owner review and any release decision remain open. |
 
 ## 2. Feature inventory and technical findings
@@ -47,13 +47,13 @@ The minimum local showcase works. The app uses the original frontend and both No
 
 ## 3. Architecture, data and simulation
 
-[Historical diagrams](docs/ARCHITECTURE-2025.md) and [restoration notes](docs/RESTORATION-2026.md) distinguish original team integration work from later repairs.
+[Historical diagrams](../ARCHITECTURE-2025.md) and [restoration notes](../RESTORATION-2026.md) distinguish original team integration work from later repairs.
 
 - **September 2025 reference** `029acec` had a proxy, organizer gateway and separate auth, organizer, event, building, analytics and export components alongside visitor, map/socket and heatmap services. This is historical evidence. The local run does not launch that topology.
 - **October and November** already consolidated services. The university snapshot of 18 November, `a8cd9637c5c15d768e2dcaa5d43fcee869d9a16e`, is the restoration baseline. The exact deployed revision and original physical database layout remain unknown.
 - **Preserved** React 19, TypeScript, Vite 7, branding, assets, Leaflet, charts, original SVG graph and routing logic, two Express 5 applications, REST and Socket.IO contracts, organizer bcrypt/JWT flow and analytics queries.
 - **Repaired boundaries** Configurable API origins, corrected route prefixes, shared HTTP/socket listener, search and ID mappings, cache reads, organizer crowd/history endpoints, TypeScript fixes and selective UI repairs. Events on 3036 serves visitor events, SVG, search, routing and heatmap. It reads building information from the organizer on 5000, which owns login, buildings, analytics and exports.
-- **Replacement storage** Both services use loopback PostgreSQL on 55432, database `peraverse_demo`, schema `pv_synthetic`. [Scoped SQL](demo/schema.sql) derives from Thisen_script.sql. It keeps 34 campus building IDs and capacities. Exhibits, events, organizer, entry/exit logs and aggregates are fictional. App connections default to read-only transactions in demo mode. The scenario script writes separately.
+- **Replacement storage** Both services use loopback PostgreSQL on 55432, database `peraverse_demo`, schema `pv_synthetic`. [Scoped SQL](../../demo/schema.sql) derives from Thisen_script.sql. It keeps 34 campus building IDs and capacities. Exhibits, events, organizer, entry/exit logs and aggregates are fictional. App connections default to read-only transactions in demo mode. The scenario script writes separately.
 - **Hardware and external boundaries** A deterministic attendance script feeds the cache and analytics at the database boundary. Map navigation uses a simulated starting point. No separate hardware emulator, physical QR scanner, RFID reader, CCTV inference, kiosk or standalone mobile app was restored. Direct Supabase and QR targets are inactive locally. Nodemailer uses JSON transport. No real messages or historical participants are required.
 
 ## 4. Runtime and reproduction
@@ -70,7 +70,7 @@ The frontend requests used 127.0.0.1. Use localhost in a browser for the expecte
 
 ### Starting a fresh private demo
 
-Use Node 24.22.3 and npm 11.19.1 as tested. Follow [database setup](docs/TEST-REPORT.md) and [demo setup and fictional login](demo/README.md). Start a dedicated loopback PostgreSQL instance with an empty peraverse_demo owned by pv_demo. In each backend copy .env.example to ignored .env once. Use matching fresh database settings, a fresh organizer JWT secret and DEMO_MODE=true. Never reuse original configuration. The existing workspace used temporary standalone PostgreSQL 19 beta binaries with ICU library links because Docker access failed and system PostgreSQL was absent. The workspace-only helper is `bash /tmp/pvpg/start` when that cluster exists and is stopped.
+Use Node 24.22.3 and npm 11.19.1 as tested. Follow [database setup](../TEST-REPORT.md) and [demo setup and fictional login](../../demo/README.md). Start a dedicated loopback PostgreSQL instance with an empty peraverse_demo owned by pv_demo. In each backend copy .env.example to ignored .env once. Use matching fresh database settings, a fresh organizer JWT secret and DEMO_MODE=true. Never reuse original configuration. The existing workspace used temporary standalone PostgreSQL 19 beta binaries with ICU library links because Docker access failed and system PostgreSQL was absent. The workspace-only helper is `bash /tmp/pvpg/start` when that cluster exists and is stopped.
 
 From the repository root, install missing dependencies once and initialize only a disposable demo. **Reset replaces the entire pv_synthetic schema.** Skip reset to retain an existing scenario.
 
@@ -98,22 +98,22 @@ The only application tests repeated during this audit were the read-only GET che
 
 | Run | Result | Observed outcome |
 |---|---|---|
-| [B startup](docs/TEST-REPORT.md) | PARTIAL | Three installs, Vite, both API health checks and SVG succeeded. Full build failed with 12 TypeScript errors. Empty database reads failed. Search threw a TypeError, socket polling returned 404 and crowd/history routes were missing. |
-| [C browser and build](docs/phase-c/) | PASS | Repaired build and priority Chromium flow completed. Scenario returned to normal. |
-| [E production build](docs/phase-e/build.log.txt) | PASS with warnings | npm run build completed. Mixed imports and large chunks remain. |
-| [E database and API](docs/phase-e/api.log.txt) | PASS for priority reads | Original dbtest.js connected with a module-type warning. Two resets yielded 34 buildings and 831 active. node demo/check.cjs returned 18 route coordinates for B20 and consistent occupancy across buildings. |
+| [B startup](../TEST-REPORT.md) | PARTIAL | Three installs, Vite, both API health checks and SVG succeeded. Full build failed with 12 TypeScript errors. Empty database reads failed. Search threw a TypeError, socket polling returned 404 and crowd/history routes were missing. |
+| [C browser and build](../phase-c) | PASS | Repaired build and priority Chromium flow completed. Scenario returned to normal. |
+| [E production build](../phase-e/build.log.txt) | PASS with warnings | npm run build completed. Mixed imports and large chunks remain. |
+| [E database and API](../phase-e/api.log.txt) | PASS for priority reads | Original dbtest.js connected with a module-type warning. Two resets yielded 34 buildings and 831 active. node demo/check.cjs returned 18 route coordinates for B20 and consistent occupancy across buildings. |
 | E scenario | PASS | Normal → peak → normal campus totals 831 → 2,595 → 831. B13 capacity 200, active 62 → 182 → 62 across heatmap, history and overview. Visits including exits 66 → 186 → 66. Normal fixture includes four returning visitors and 25-minute completed stays. These are independent noon replays. |
-| [E responsive checks](docs/phase-e/responsive.log.txt) | PASS | scripts/phase-d.py tested six routes at 390, 768 and 1440 pixels, visitor menu, search reset, Back, organizer drawer and recovery from deliberately injected 503 responses. |
-| [E browser capture](docs/phase-e/capture.log.txt) | PASS | scripts/phase-e.py exercised visitor and organizer paths in Chromium. Valid demo login opened the overview. Invalid login returned 401 in the API test. |
+| [E responsive checks](../phase-e/responsive.log.txt) | PASS | scripts/phase-d.py tested six routes at 390, 768 and 1440 pixels, visitor menu, search reset, Back, organizer drawer and recovery from deliberately injected 503 responses. |
+| [E browser capture](../phase-e/capture.log.txt) | PASS | scripts/phase-e.py exercised visitor and organizer paths in Chromium. Valid demo login opened the overview. Invalid login returned 401 in the API test. |
 | E attendance exports | FAIL | GET /api/export/attendance/csv/1 and /api/export/attendance/pdf/1 on 5000 each returned 500 with “Export file not found”. No replacement reports were fabricated. |
 
-**Not tested or unproven** Full admin CRUD, event sync, visitor registration, external auth and messaging, live hardware/location, production permissions, real datasets, sustained concurrency, non-Chromium browsers and clean installation on another machine. No original organizer Jest tests were found. No dependency vulnerability audit was performed. [Test instructions](docs/phase-e/README.md) explain sequential runs and evidence overwrites.
+**Not tested or unproven** Full admin CRUD, event sync, visitor registration, external auth and messaging, live hardware/location, production permissions, real datasets, sustained concurrency, non-Chromium browsers and clean installation on another machine. No original organizer Jest tests were found. No dependency vulnerability audit was performed. [Test instructions](../phase-e/README.md) explain sequential runs and evidence overwrites.
 
 ## 6. Evidence inventory
 
-- [Phase B](showcase/phase-b/) contains five diagnostic screenshots. [Gate D](docs/gate-d/) contains twelve desktop and mobile review screenshots.
-- [Final gallery](showcase/phase-e/) contains nine PNGs covering home, events, details, search, route, normal and peak crowd, and normal and peak overview. [Walkthrough](showcase/phase-e/walkthrough.mp4) is a silent 35-second H.264 recording at 1440 × 900. Two longer crowd images include below-fold content. Archived intro videos are original assets.
-- [README](README.md), [provenance](docs/PROVENANCE.md), [historical architecture](docs/ARCHITECTURE-2025.md), [restoration changelog](docs/RESTORATION-2026.md), [case study](docs/INTEGRATION-CASE-STUDY.md), [private portfolio drafts](docs/PORTFOLIO-DRAFTS.md), demo instructions and phase logs document the work. Earlier pending-gate notes describe their recording dates.
+- [Phase B](../../showcase/phase-b) contains five diagnostic screenshots. [Gate D](../gate-d) contains twelve desktop and mobile review screenshots.
+- [Final gallery](../../showcase/phase-e) contains nine PNGs covering home, events, details, search, route, normal and peak crowd, and normal and peak overview. [Walkthrough](../../showcase/phase-e/walkthrough.mp4) is a silent 35-second H.264 recording at 1440 × 900. Two longer crowd images include below-fold content. Archived intro videos are original assets.
+- [README](../../README.md), [provenance](../PROVENANCE.md), [historical architecture](../ARCHITECTURE-2025.md), [restoration changelog](../RESTORATION-2026.md), [case study](../INTEGRATION-CASE-STUDY.md), demo instructions and phase logs document the work. Earlier pending-gate notes describe their recording dates.
 - Separate workspace review copies PeraVerse-Review-v2.zip and PeraVerse-Offline.html exist in /workspace/shared outside Git. This audit did not repeat extraction on the recipient's device.
 
 ## 7. Git preservation and safety
@@ -133,7 +133,7 @@ This report was the only new working file. The checked-out branch for the report
 
 ### Pre-commit review
 
-- [Sanitization record](docs/PROVENANCE.md) accounts for 214 archive files less two environment files, incorrect metadata with contacts and two potentially sensitive SQL seed files. Three example environment files are tracked. Local configuration, dependencies, builds and database files stay outside the backup.
+- [Sanitization record](../PROVENANCE.md) accounts for 214 archive files less two environment files, incorrect metadata with contacts and two potentially sensitive SQL seed files. Three example environment files are tracked. Local configuration, dependencies, builds and database files stay outside the backup.
 - Checked 299 text and 56 binary blob versions reachable from the original local tip for local secret matches, with text checks for credential patterns, email, phone and identifiers. Reviewed flagged lines, image metadata and media information. No live credential or participant dataset surfaced. A credential-like match was an error string. Fictional login details are intentional.
 - Existing team identifiers in PROJECT_CONTEXT.md were already on private main. The footer contains institutional emergency numbers. Attribution and identifiable imagery remain private. Do not publish the repository or its history as-is. Automated screening cannot rule out every identifier or embedded secret.
 - Gate A covers private preservation. No blanket redistribution license was found for team code or third-party assets. Confirm rights for source, logos, maps, photos and video, review attribution and identifiers, and check dependency licenses before any public copy. Public release also requires explicit final approval.

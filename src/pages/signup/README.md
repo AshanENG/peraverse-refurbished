@@ -1,3 +1,5 @@
+> **Historical component guide.** For the restored app, use the [local setup guide](../../../docs/DEPLOYMENT-GUIDE.md). Keep external services disabled.
+
 # Authentication System - Setup Guide
 
 This folder contains the authentication system for user signup and login using Supabase.

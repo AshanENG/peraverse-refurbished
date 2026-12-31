@@ -4,7 +4,7 @@ Date: 25 December 2026. CO227 E21, University of Peradeniya. The project was dev
 
 ## Team and personal contribution
 
-Ravindu Ashan (E/21/039), Thisen Lakdinu (E/21/231), Chamika Uduwaka (E/21/415), Fikry Nuhuman (E/21/138); supervisor Ms. Yasodha Vimukthi. The user confirms personal contribution across **frontend and backend integration**. His recollection: early interoperability problems were handled by communication and shared compatibility agreements with component teams. API, port and deployment problems arose especially during final integration. He is sure the deployment was cloud-based, possibly Vercel or AWS, but exact provider(s), domain and topology are unconfirmed. Do not present these as verified infrastructure details.
+Ravindu Ashan, Thisen Lakdinu, Chamika Uduwaka, Fikry Nuhuman; supervisor Ms. Yasodha Vimukthi. The user confirms personal contribution across **frontend and backend integration**. His recollection: early interoperability problems were handled by communication and shared compatibility agreements with component teams. API, port and deployment problems arose especially during final integration. He is sure the deployment was cloud-based, possibly Vercel or AWS, but exact provider(s), domain and topology are unconfirmed. Do not present these as verified infrastructure details.
 
 Portfolio emphasis: the team's integration, testing and deployment of separately developed components; practical collaboration lessons; actual historical architecture and its evolution. Do not attribute all component development to the integration team or blame individual teams for defects.
 

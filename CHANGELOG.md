@@ -13,11 +13,11 @@
 
 ## 25–27 December 2026 · Baseline
 
-See the [restoration record](docs/RESTORATION-2026.md) and [A–F report](PROGRESS_REPORT.md). d22f901 preserved the reviewed application and 99ac1d2 added the report. No original credentials, upstream history or participant databases were imported.
+See the [restoration record](docs/RESTORATION-2026.md) and [A–F report](docs/history/PROGRESS_REPORT.md). d22f901 preserved the reviewed application and 99ac1d2 added the report. No original credentials, upstream history or participant databases were imported.
 
 ## Phase R verification status
 
-[Phase R handoff](PHASE-R-HANDOFF.md) · **Partial**. Event links, persisted navigation and admin tools are implemented on the private branch. Only isolated graph and resolver checks ran. Use Phase J for validated footage. Live regression, restart and capture remain open.
+[Phase R handoff](docs/history/PHASE-R-HANDOFF.md) · **Partial**. Event links, persisted navigation and admin tools are implemented on the private branch. Only isolated graph and resolver checks ran. Use Phase J for validated footage. Live regression, restart and capture remain open.
 
 ## 2026-12-30 · Phase R2
 - Ran the restored application with fresh disposable PostgreSQL, verified role restrictions, route geometry, edited assignments, rollback and application restart.
